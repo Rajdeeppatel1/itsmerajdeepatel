@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Rajdeep Patel — AI/ML Student, Founder @Sygnifix, and Google & Miro Student Ambassador. A modern, minimalist 3D developer portfolio with immersive interactive experiences." />
+  <meta name="author" content="Rajdeep Patel" />
+  <title>Rajdeep Patel | 3D Developer Portfolio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <!-- Film Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Background Canvas for Three.js Floating Shapes -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Cursor Ring & Dot -->
+  <div class="custom-cursor-dot"></div>
+  <div class="custom-cursor-ring"></div>
+
+  <!-- Bottom/Side Floating Dock (Sections) -->
+  <nav class="dock" aria-label="Sections">
+    <a href="#home" class="active" aria-label="home">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span class="dock-label">home</span>
+    </a>
+    <a href="#about" aria-label="about">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span class="dock-label">about</span>
+    </a>
+    <a href="#experience" aria-label="experience">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      </svg>
+      <span class="dock-label">experience</span>
+    </a>
+    <a href="#projects" aria-label="projects">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+        <path d="M2 17l10 5 10-5" />
+        <path d="M2 12l10 5 10-5" />
+      </svg>
+      <span class="dock-label">projects</span>
+    </a>
+    <a href="#skills" aria-label="skills">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 17 12 22 22 17" />
+      </svg>
+      <span class="dock-label">skills</span>
+    </a>
+    <a href="#contact" aria-label="contact">
+      <svg class="dock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span class="dock-label">contact</span>
+    </a>
+  </nav>
+
+  <!-- Sound Toggle Node (Bottom Left Corner) -->
+  <button class="sound" id="sound" aria-pressed="false" aria-label="Play background music">
+    <svg class="face" viewBox="0 0 100 100" width="58" height="58">
+      <path d="M50,15 C28,15 20,32 20,55 C20,75 35,92 50,92 C65,92 80,75 80,55 C80,32 72,15 50,15 Z" fill="#e11d48" />
+      <path d="M50,15 L50,92 M20,55 L80,55 M24,40 Q50,45 76,40 M22,70 Q50,65 78,70 M28,82 Q50,77 72,82" stroke="#000000"
+        stroke-width="1.5" fill="none" />
+      <path d="M32,60 C28,52 35,46 44,53 C46,55 45,61 38,62 C35,63 33,61 32,60 Z" fill="#ffffff" stroke="#000000"
+        stroke-width="2.5" />
+      <path d="M68,60 C72,52 65,46 56,53 C54,55 55,61 62,62 C65,63 67,61 68,60 Z" fill="#ffffff" stroke="#000000"
+        stroke-width="2.5" />
+      <path d="M18,55 C18,30 32,10 50,10 C68,10 82,30 82,55" fill="none" stroke="#1f2937" stroke-width="6"
+        stroke-linecap="round" />
+      <path d="M18,55 C18,30 32,10 50,10 C68,10 82,30 82,55" fill="none" stroke="#a855f7" stroke-width="3"
+        stroke-linecap="round" />
+      <rect x="12" y="45" width="10" height="22" rx="5" fill="#111827" stroke="#a855f7" stroke-width="2" />
+      <rect x="78" y="45" width="10" height="22" rx="5" fill="#111827" stroke="#a855f7" stroke-width="2" />
+    </svg>
+    <span class="sound-hint">play</span>
+  </button>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Noise Texture Overlay for Depth -->
+  <div class="noise-overlay"></div>
+
+  <!-- Hanging Spiderman for Theme Toggle -->
+  <div id="spiderman-container">
+    <div class="web-line"></div>
+    <div class="spiderman-body">
+      <!-- Upside down Spiderman SVG -->
+      <svg viewBox="0 0 100 120" width="60" height="72">
+        <!-- String hook -->
+        <line x1="50" y1="0" x2="50" y2="25" stroke="#ffffff" stroke-width="2" />
+        <!-- Left leg folded up to web -->
+        <path d="M50,25 L35,45 L45,65" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M35,45 L45,65" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+        <!-- Right leg folded up to web -->
+        <path d="M50,25 L65,45 L55,65" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M65,45 L55,65" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+        <!-- Torso -->
+        <path d="M40,65 L60,65 L55,90 L45,90 Z" fill="#1d4ed8" />
+        <path d="M45,65 L55,65 L50,90 Z" fill="#e11d48" />
+        <!-- Head at bottom -->
+        <ellipse cx="50" cy="98" rx="16" ry="20" fill="#e11d48" />
+        <!-- Spider webbing on head -->
+        <path d="M50,78 L50,118 M34,98 L66,98 M38,86 Q50,90 62,86 M35,108 Q50,104 65,108" fill="none" stroke="#000000"
+          stroke-width="1" />
+        <!-- Big Spidey Eyes (slanted down) -->
+        <path d="M46,94 C44,90 38,92 37,97 C36,102 42,104 45,100 Z" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <path d="M54,94 C56,90 62,92 63,97 C64,102 58,104 55,100 Z" fill="#ffffff" stroke="#000000" stroke-width="2" />
+        <!-- Arms folded -->
+        <path d="M38,70 L28,80 L42,88" fill="none" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M62,70 L72,80 L58,88" fill="none" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      <div class="pull-tag">PULL</div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="logo magnetic">
+        <span>R</span>ajdeep<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <!-- Mobile Menu Toggle Button -->
+      <button class="nav-toggle magnetic" aria-label="Toggle Navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu">
+    <ul class="mobile-links">
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content Wrappers (Lenis-scroll-container) -->
+  <main id="scroll-content">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-marvel-bg"></div>
+      <div class="hero-spotlight"></div>
+      <div class="container hero-container">
+        <!-- Spiderman Watermark in Background -->
+        <div class="hero-watermark">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.8">
+            <path d="M50,10 C28,10 15,28 15,55 C15,78 30,95 50,95 C70,95 85,78 85,55 C85,28 72,10 50,10 Z" />
+            <path d="M50,10 L50,95 M15,55 L85,55 M20,40 Q50,45 80,40 M17,70 Q50,65 83,70 M23,82 Q50,77 77,82" />
+            <path d="M50,10 Q25,30 15,55 M50,10 Q75,30 85,55 M50,95 Q25,75 15,55 M50,95 Q75,75 85,55" />
+            <path d="M28,60 C23,50 32,42 42,50 C46,53 43,62 35,63 Z" fill="none" stroke-width="1.5" />
+            <path d="M72,60 C77,50 68,42 58,50 C54,53 57,62 65,63 Z" fill="none" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Text Details -->
+          <div class="hero-text-col">
+            <div class="hero-meta-text">
+              RAJDEEP PATEL &middot; B.TECH &apos;24-&apos;28
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-name">
+                Rajdeep<em>.</em>
+                <svg class="doodle doodle-underline" viewBox="0 0 360 26" aria-hidden="true">
+                  <path d="M8 16 C90 7 215 4 352 10" />
+                  <path d="M120 21 C200 16 270 15 322 17" />
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Web Developer &middot; AI/ML Student &middot; Founder @Sygnifix &middot; Google &amp; Miro Student
+              Ambassador &middot; Code &amp; AI
+            </p>
+
+            <ul class="clipons" aria-label="social links">
+              <li class="clipon" style="--tilt:-4deg">
+                <a href="https://github.com/Rajdeeppatel1" target="_blank" rel="noopener noreferrer">
+                  <svg class="clipon-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                  </svg>
+                  github ↗
+                </a>
+              </li>
+              <li class="clipon" style="--tilt:3deg">
+                <a href="https://linkedin.com/in/rajdeep-patel-b80b85341" target="_blank" rel="noopener noreferrer">
+                  <svg class="clipon-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                  </svg>
+                  linkedin ↗
+                </a>
+              </li>
+              <li class="clipon" style="--tilt:-2deg">
+                <a href="https://x.com/Rajdeep5085348" target="_blank" rel="noopener noreferrer">
+                  <svg class="clipon-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                  </svg>
+                  twitter ↗
+                </a>
+              </li>
+              <li class="clipon" style="--tilt:4deg">
+                <a href="https://youtube.com/@sygnifix" target="_blank" rel="noopener noreferrer">
+                  <svg class="clipon-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11C4.482 20.455 12 20.455 12 20.455s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                  youtube ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Polaroid Avatar -->
+          <div class="hero-photo-col">
+            <div class="polaroid-frame tilt-element">
+              <div class="tape"></div>
+              <img src="/rajdeep_3d_avatar.png" alt="Rajdeep Patel 3D Avatar" class="polaroid-photo" />
+              <div class="polaroid-caption">@rajdeeppatel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <a href="#about" class="scroll-indicator-arrow magnetic">
+        <span class="mouse-scroll">
+          <span class="wheel"></span>
+        </span>
+        <span class="arrow-down"></span>
+      </a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">01 / Profile</span>
+          <h2 class="title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-col reveal-up">
+            <p class="lead-text">
+              I am a passionate B.Tech Computer Science student specializing in Artificial Intelligence and Machine
+              Learning (AI/ML) at Technocrats Institute of Technology (Excellence), Bhopal.
+            </p>
+            <p class="body-text">
+              Expected to graduate in May 2028, I focus on constructing real-world tools, working with Large Language
+              Model (LLM) APIs, building automations, and building modular systems. As the founder of <span
+                class="text-glow">Sygnifix</span>, I lead web design, development, and AI automation workflows.
+            </p>
+            <p class="body-text">
+              I am a firm believer in "Learning in Public" and actively share my journey. I speak <strong>Hinglish
+                (Hindi + English)</strong>, which helps me bridge local communities and global technologies.
+            </p>
+          </div>
+
+          <div class="about-card-col reveal-up">
+            <div class="glass-card info-card">
+              <div class="card-glow"></div>
+              <h3>Academic Path</h3>
+              <div class="card-details">
+                <div class="detail-item">
+                  <span class="detail-label">Degree</span>
+                  <span class="detail-val">B.Tech CSE (AI/ML Specialization)</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Institution</span>
+                  <span class="detail-val">Technocrats Institute of Technology, Bhopal</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Timeline</span>
+                  <span class="detail-val">2024 — 2028 (Expected May)</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Current State</span>
+                  <span class="detail-val">Active builder & explorer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / ROLES SECTION -->
+    <section id="experience" class="experience-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">02 / Journey</span>
+          <h2 class="title">Roles & Experience</h2>
+        </div>
+
+        <!-- 1. Full-Width Horizontal Rubik's Cube Card -->
+        <div class="glass-card cube-showcase-horizontal reveal-up">
+          <div class="card-glow"></div>
+          <div class="cube-horizontal-layout"
+            style="justify-content: center; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0;">
+            <div class="cube-container-horizontal" style="width: 240px; height: 240px; margin: 0 auto; cursor: grab;">
+              <div class="cube">
+                <!-- Front (Red) -->
+                <div class="cube-face front">
+                  <div class="sticker red">HTML</div>
+                  <div class="sticker red">CSS</div>
+                  <div class="sticker red">JS</div>
+                  <div class="sticker red">JAVA</div>
+                  <div class="sticker red">PYTHON</div>
+                  <div class="sticker red">C++</div>
+                  <div class="sticker red">AIML</div>
+                  <div class="sticker red">DSA</div>
+                  <div class="sticker red" style="font-size: 7px;">DEVELOPER</div>
+                </div>
+                <!-- Back (Orange) -->
+                <div class="cube-face back">
+                  <div class="sticker orange">JS</div>
+                  <div class="sticker orange">CSS</div>
+                  <div class="sticker orange">HTML</div>
+                  <div class="sticker orange">JAVA</div>
+                  <div class="sticker orange">PYTHON</div>
+                  <div class="sticker orange">C++</div>
+                  <div class="sticker orange">DSA</div>
+                  <div class="sticker orange">CLOUD</div>
+                  <div class="sticker orange" style="font-size: 7px;">AMBASSADOR</div>
+                </div>
+                <!-- Left (Green) -->
+                <div class="cube-face left">
+                  <div class="sticker green">PYTHON</div>
+                  <div class="sticker green">JAVA</div>
+                  <div class="sticker green">JS</div>
+                  <div class="sticker green">HTML</div>
+                  <div class="sticker green">DSA</div>
+                  <div class="sticker green">C++</div>
+                  <div class="sticker green">AIML</div>
+                  <div class="sticker green" style="font-size: 7px;">DEVELOPER</div>
+                  <div class="sticker green" style="font-size: 7px;">AMBASSADOR</div>
+                </div>
+                <!-- Right (Blue) -->
+                <div class="cube-face right">
+                  <div class="sticker blue">C++</div>
+                  <div class="sticker blue">JAVA</div>
+                  <div class="sticker blue">DSA</div>
+                  <div class="sticker blue">HTML</div>
+                  <div class="sticker blue" style="font-size: 7px;">DEVELOPER</div>
+                  <div class="sticker blue">PYTHON</div>
+                  <div class="sticker blue">AIML</div>
+                  <div class="sticker blue">CLOUD</div>
+                  <div class="sticker blue" style="font-size: 7px;">AMBASSADOR</div>
+                </div>
+                <!-- Top (Yellow) -->
+                <div class="cube-face top">
+                  <div class="sticker yellow">AIML</div>
+                  <div class="sticker yellow">DSA</div>
+                  <div class="sticker yellow" style="font-size: 7px;">AMBASSADOR</div>
+                  <div class="sticker yellow">HTML</div>
+                  <div class="sticker yellow">CSS</div>
+                  <div class="sticker yellow">JS</div>
+                  <div class="sticker yellow">JAVA</div>
+                  <div class="sticker yellow">PYTHON</div>
+                  <div class="sticker yellow" style="font-size: 7px;">DEVELOPER</div>
+                </div>
+                <!-- Bottom (White) -->
+                <div class="cube-face bottom">
+                  <div class="sticker white" style="font-size: 7px;">AMBASSADOR</div>
+                  <div class="sticker white">CLOUD</div>
+                  <div class="sticker white">DSA</div>
+                  <div class="sticker white" style="font-size: 7px;">DEVELOPER</div>
+                  <div class="sticker white">CSS</div>
+                  <div class="sticker white">JS</div>
+                  <div class="sticker white">JAVA</div>
+                  <div class="sticker white">PYTHON</div>
+                  <div class="sticker white">C++</div>
+                </div>
+              </div>
+            </div>
+            <p
+              style="text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 24px; font-family: var(--font-mono);">
+              Drag cube to rotate &amp; view skills | Hover cards below to pause auto-scroll
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Horizontal Scrollable Experience Shelf -->
+        <div class="experience-shelf reveal-up">
+          <div class="experience-shelf-track">
+            <!-- Card 1 -->
+            <div class="glass-card experience-card tilt-element">
+              <div class="card-glow"></div>
+              <div class="exp-card-header">
+                <span class="role-tag">Leadership</span>
+                <span class="exp-date">Active</span>
+              </div>
+              <h3>Founder &amp; Lead Developer</h3>
+              <h4 class="company-name">
+                <svg class="company-logo" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="url(#sygGrad)"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  style="vertical-align: middle; margin-right: 6px;">
+                  <defs>
+                    <linearGradient id="sygGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a855f7" />
+                      <stop offset="100%" stop-color="#06b6d4" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 2a10 10 0 0 0-10 10c0 5.5 4.5 10 10 10 4.5 0 7-3.5 7-3.5" />
+                  <path d="M12 22a10 10 0 0 0 10-10C22 6.5 17.5 2 12 2c-4.5 0-7 3.5-7 3.5" />
+                </svg>
+                <span>Sygnifix</span>
+              </h4>
+              <p>Leading a digital solutions agency focused on custom web design, MERN stack web development, and AI
+                automation. Building custom workflows, bots, and landing pages that empower small-to-medium businesses.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card experience-card tilt-element">
+              <div class="card-glow"></div>
+              <div class="exp-card-header">
+                <span class="role-tag">Community</span>
+                <span class="exp-date">Active</span>
+              </div>
+              <h3>Google Student Ambassador</h3>
+              <h4 class="company-name">
+                <svg class="company-logo" viewBox="0 0 24 24" width="18" height="18"
+                  style="vertical-align: middle; margin-right: 6px;">
+                  <path
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    fill="#4285F4" />
+                  <path
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    fill="#34A853" />
+                  <path
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                    fill="#FBBC05" />
+                  <path
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                    fill="#EA4335" />
+                </svg>
+                <span>Google</span>
+              </h4>
+              <p>Promoting Google developer technologies, organizing coding workshops, hackathons, and fostering a
+                collaborative developer ecosystem among university peers.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card experience-card tilt-element">
+              <div class="card-glow"></div>
+              <div class="exp-card-header">
+                <span class="role-tag">Design &amp; Collab</span>
+                <span class="exp-date">Active</span>
+              </div>
+              <h3>Miro Student Ambassador</h3>
+              <h4 class="company-name">
+                <svg class="company-logo" viewBox="0 0 24 24" width="18" height="18" fill="#FFC900"
+                  style="vertical-align: middle; margin-right: 6px; border-radius: 3px;">
+                  <rect x="0" y="0" width="24" height="24" rx="4" />
+                  <path
+                    d="M6 14.5c2-2.5 3-4.5 5.5-4s1.5 3 3.5.5c1.5-1.8 1-3.5 2-4.5s1.8-.8 1.8-.8v7.8c-1.5-.5-3.5-.5-5 1.5-1.2 1.6-3 1.2-4.3-.2l-3.5-.3z"
+                    fill="#050038" />
+                </svg>
+                <span>Miro</span>
+              </h4>
+              <p>Helping students learn collaborative mapping, system architecture, and visual design using Miro boards
+                for agile development and team planning.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass-card experience-card tilt-element">
+              <div class="card-glow"></div>
+              <div class="exp-card-header">
+                <span class="role-tag">Competitive</span>
+                <span class="exp-date">2025</span>
+              </div>
+              <h3>Hackathon Builder &amp; Competitor</h3>
+              <h4 class="company-name">Hackathons</h4>
+              <ul class="exp-bullet-list">
+                <li><strong>Smart India Hackathon 2025:</strong> National Level finalist, building public utility
+                  solutions.</li>
+                <li><strong>SAP HackFest:</strong> 🥈 Regional Finalist, presenting enterprise-level workflows.</li>
+                <li><strong>TechAchieve 2025:</strong> Active participant in rapid Web3 &amp; AI tool prototyping.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (BENTO GRID) -->
+    <section id="projects" class="projects-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">03 / Works</span>
+          <h2 class="title">Selected Projects</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Project 1: OmniBiz Enterprise (Wide card - 2 cols) -->
+          <div class="bento-item bento-wide glass-card reveal-up tilt-element">
+            <div class="card-glow"></div>
+            <div class="bento-content">
+              <div class="project-tags">
+                <span class="tag">Express.js</span>
+                <span class="tag">Claude API</span>
+                <span class="tag">Hinglish Prompts</span>
+                <span class="tag">AI/ML</span>
+              </div>
+              <h3>OmniBiz Enterprise</h3>
+              <p class="project-description">An AI-powered retail and inventory management application designed
+                specifically for local Indian kirana stores. Includes 6 modular AI layers executing analytics, sales
+                forecasts, and inventory updates, accepting prompts in Hinglish for maximum usability.</p>
+              <div class="project-footer">
+                <span class="project-year">2025</span>
+                <a href="https://github.com/Rajdeeppatel1" target="_blank" rel="noopener noreferrer"
+                  class="project-link magnetic">
+                  <span>View Project</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Sygnifix Agency (1 col) -->
+          <div class="bento-item glass-card reveal-up tilt-element">
+            <div class="card-glow"></div>
+            <div class="bento-content">
+              <div class="project-tags">
+                <span class="tag">Vite</span>
+                <span class="tag">GSAP</span>
+                <span class="tag">Three.js</span>
+              </div>
+              <h3>Sygnifix Agency</h3>
+              <p class="project-description">An active web development and automation agency. Delivers fast, visually
+                striking web apps and automation integrations.</p>
+              <div class="project-footer">
+                <span class="project-year">Live</span>
+                <a href="https://sygnifix.com" target="_blank" rel="noopener noreferrer" class="project-link magnetic">
+                  <span>Explore</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: SentiCheck (1 col) -->
+          <div class="bento-item glass-card reveal-up tilt-element">
+            <div class="card-glow"></div>
+            <div class="bento-content">
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">HuggingFace API</span>
+                <span class="tag">JS</span>
+              </div>
+              <h3>SentiCheck</h3>
+              <p class="project-description">A real-time sentiment analysis application with a gorgeous dark-mode
+                developer console, querying sentiment tokens using Hugging Face models.</p>
+              <div class="project-footer">
+                <span class="project-year">2025</span>
+                <a href="https://github.com/Rajdeeppatel1" target="_blank" rel="noopener noreferrer"
+                  class="project-link magnetic">
+                  <span>View Project</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Meridian Estates (Wide card - 2 cols) -->
+          <div class="bento-item bento-wide glass-card reveal-up tilt-element">
+            <div class="card-glow"></div>
+            <div class="bento-content">
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS Grid</span>
+                <span class="tag">Vanilla JS</span>
+              </div>
+              <h3>Meridian Estates</h3>
+              <p class="project-description">A premium, highly interactive real estate showcase page. Features smooth
+                section transitions, dynamic filtering of property cards, custom map pins, and contact lead capture.</p>
+              <div class="project-footer">
+                <span class="project-year">2025</span>
+                <a href="https://github.com/Rajdeeppatel1" target="_blank" rel="noopener noreferrer"
+                  class="project-link magnetic">
+                  <span>View Demo</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Sygnifix YouTube (1 col) -->
+          <div class="bento-item glass-card reveal-up tilt-element">
+            <div class="card-glow"></div>
+            <div class="bento-content">
+              <div class="project-tags">
+                <span class="tag">Content</span>
+                <span class="tag">Tutorials</span>
+                <span class="tag">AI & Code</span>
+              </div>
+              <h3>Sygnifix YouTube</h3>
+              <p class="project-description">Our content channel sharing insights, workflows, coding tutorials, AI
+                integrations, and learning-in-public streams.</p>
+              <div class="project-footer">
+                <span class="project-year">Active</span>
+                <a href="https://youtube.com/@sygnifix" target="_blank" rel="noopener noreferrer"
+                  class="project-link magnetic">
+                  <span>Subscribe</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">04 / Stack</span>
+          <h2 class="title">Skills & Technologies</h2>
+        </div>
+
+        <div class="skills-container">
+          <!-- Column 1: Languages -->
+          <div class="skills-category reveal-up">
+            <h3>Languages</h3>
+            <div class="skills-tags">
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M3 2l1.6 17.8L12 22l7.4-2.2L21 2H3zm13.5 6.2H8.8l.2 2h7.3l-.4 4.7-3.9 1.1-3.9-1.1-.3-2.7h2.2l.2 1.1 1.8.5 1.8-.5.2-1.8H6.3l-.5-6h11.1l-.4 2.2z" />
+                </svg>
+                HTML5
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M3 2l1.6 17.8L12 22l7.4-2.2L21 2H3zm13.5 6.2H8.8l.2 2.2h7.3l-.6 6-4.2 1.2-4.2-1.2-.3-3.2h2.2l.2 1.6 2 .6 2-.6.3-2.6H6.3l-.5-6h11.1l-.4 2.2z" />
+                </svg>
+                CSS3
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" /><text x="11" y="16.5" font-size="10"
+                    font-weight="900" font-family="system-ui, sans-serif" fill="#000">JS</text>
+                </svg>
+                JavaScript (ES6+)
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M8 12h8M12 8v8" />
+                </svg>
+                C++
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 8h1a3 3 0 0 1 0 6h-1" />
+                  <path d="M2 8h16v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line x1="6" y1="2" x2="6" y2="5" />
+                  <line x1="10" y1="2" x2="10" y2="5" />
+                  <line x1="14" y1="2" x2="14" y2="5" />
+                </svg>
+                Java
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2c-3.1 0-3 1.4-3 1.4v1.8h3v1H9C6 6.2 6 8.3 6 8.3v2.8c0 2 1.8 2 1.8 2H9.2v-1.3c0-1.8 1.4-1.8 1.4-1.8h2.8c1.8 0 1.8-1.5 1.8-1.5V5.4c0-2-2-2-2-2H12zm2 14c3.1 0 3-1.4 3-1.4v-1.8h-3v-1h3c3 .2 3-1.9 3-1.9V7.1c0-2-1.8-2-1.8-2h-1.4v1.3c0 1.8-1.4 1.8-1.4 1.8h-2.8c-1.8 0-1.8 1.5-1.8 1.5v3.1c0 2 2 2 2 2h1.2z" />
+                </svg>
+                Python
+                <span class="glow-pill"></span>
+              </div>
+              <!-- DSA -->
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 20 22 16 18 12" />
+                  <polyline points="6 20 2 16 6 12" />
+                  <line x1="2" y1="16" x2="22" y2="16" />
+                  <line x1="7" y1="4" x2="17" y2="4" />
+                  <polyline points="11 4 7 8 11 12" />
+                </svg>
+                DSA
+                <span class="glow-pill"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Interests -->
+          <div class="skills-category reveal-up">
+            <h3>Interests</h3>
+            <div class="skills-tags">
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+                </svg>
+                AI/ML
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                LLM APIs
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                AI Automation
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                Software Dev
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                </svg>
+                Agile Systems
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
+                </svg>
+                IoT
+                <span class="glow-pill"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Frameworks & Tools -->
+          <div class="skills-category reveal-up">
+            <h3>Frameworks &amp; Tools</h3>
+            <div class="skills-tags">
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                  <path d="M7 8l2 2-2 2M11 12h4" />
+                </svg>
+                Kali Linux
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+                  <path d="M8 12l2 2 4-4" />
+                </svg>
+                PyCharm
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="3" />
+                  <circle cx="6" cy="6" r="3" />
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                  <line x1="6" y1="9" x2="6" y2="21" />
+                </svg>
+                Git
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHub
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 0-4 4v4H4a4 4 0 0 0 0 8h16a4 4 0 0 0 0-8h-4V6a4 4 0 0 0-4-4z" />
+                  <circle cx="9" cy="14" r="1" />
+                  <circle cx="15" cy="14" r="1" />
+                </svg>
+                Claude API
+                <span class="glow-pill"></span>
+              </div>
+              <div class="skill-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" />
+                  <rect x="14" y="3" width="7" height="5" />
+                  <rect x="14" y="12" width="7" height="9" />
+                  <rect x="3" y="16" width="7" height="5" />
+                </svg>
+                Miro
+                <span class="glow-pill"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </section>
+
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="certifications-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">05 / Badges</span>
+          <h2 class="title">Certifications</h2>
+        </div>
+
+        <div class="certifications-grid">
+          <!-- Cert 1 -->
+          <div class="cert-card glass-card reveal-up">
+            <div class="card-glow"></div>
+            <div class="cert-icon-container">
+              <svg viewBox="0 0 32 16" width="36" height="18" fill="#F31221">
+                <path
+                  d="M 7,2 h 18 c 3.86 0 7 3.14 7 7 s -3.14 7 -7 7 H 7 c -3.86 0 -7 -3.14 -7 -7 s 3.14 -7 7 -7 z M 7,5.5 h 18 c 1.93 0 3.5 1.57 3.5 3.5 s -1.57 3.5 -3.5 3.5 H 7 c -1.93 0 -3.5 -1.57 -3.5 -3.5 s 1.57 -3.5 3.5 -3.5 z" />
+              </svg>
+            </div>
+            <h3>Oracle AI Foundations Associate</h3>
+            <p>Oracle Certified</p>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="cert-card glass-card reveal-up">
+            <div class="card-glow"></div>
+            <div class="cert-icon-container">
+              <svg viewBox="0 0 32 16" width="36" height="18" fill="#F31221">
+                <path
+                  d="M 7,2 h 18 c 3.86 0 7 3.14 7 7 s -3.14 7 -7 7 H 7 c -3.86 0 -7 -3.14 -7 -7 s 3.14 -7 7 -7 z M 7,5.5 h 18 c 1.93 0 3.5 1.57 3.5 3.5 s -1.57 3.5 -3.5 3.5 H 7 c -1.93 0 -3.5 -1.57 -3.5 -3.5 s 1.57 -3.5 3.5 -3.5 z" />
+              </svg>
+            </div>
+            <h3>OCI Generative AI Professional</h3>
+            <p>Oracle Cloud Infrastructure</p>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="cert-card glass-card reveal-up">
+            <div class="card-glow"></div>
+            <div class="cert-icon-container">
+              <svg viewBox="0 0 32 16" width="36" height="18" fill="#F31221">
+                <path
+                  d="M 7,2 h 18 c 3.86 0 7 3.14 7 7 s -3.14 7 -7 7 H 7 c -3.86 0 -7 -3.14 -7 -7 s 3.14 -7 7 -7 z M 7,5.5 h 18 c 1.93 0 3.5 1.57 3.5 3.5 s -1.57 3.5 -3.5 3.5 H 7 c -1.93 0 -3.5 -1.57 -3.5 -3.5 s 1.57 -3.5 3.5 -3.5 z" />
+              </svg>
+            </div>
+            <h3>Oracle Agentic AI Foundations</h3>
+            <p>Oracle Certified</p>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="cert-card glass-card reveal-up">
+            <div class="card-glow"></div>
+            <div class="cert-icon-container">
+              <svg viewBox="0 0 100 100" width="36" height="36">
+                <path
+                  d="M90 53c0-4.5-9.5-10.5-23.5-12.8C65.5 35 62 25 51 22c-3.2-.8-5.3 0-6.2 1.3-1.8 2.5-1.2 7 .5 11.2C32.8 35.8 10 40 10 47.5 10 55 33.5 61 62.5 61 80 61 90 57.5 90 53z"
+                  fill="#CC0000" />
+                <path d="M37.5 44.5c8.5.5 19 1.5 25.5 0 2 3-5 5.5-12.5 5.5s-15-2.5-13-5.5z" fill="#111111" />
+              </svg>
+            </div>
+            <h3>Red Hat Linux Fundamentals</h3>
+            <p>RH104 System Administration</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="subtitle">06 / Connect</span>
+          <h2 class="title">Get In Touch</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Details / Info -->
+          <div class="contact-info reveal-up">
+            <h3>Let's collaborate.</h3>
+            <p>Feel free to reach out for project proposals, community collaborations, public speaking, or just a
+              technical chat about AI and web automations.</p>
+
+            <div class="contact-methods">
+              <div class="method-item">
+                <span class="label">Location</span>
+                <span class="value">Bhopal, Madhya Pradesh, India</span>
+              </div>
+              <div class="method-item">
+                <span class="label">Primary Email</span>
+                <span class="value"><a href="mailto:patelrajdeep537@gmail.com">patelrajdeep537@gmail.com</a></span>
+              </div>
+            </div>
+
+            <!-- Social Links with custom SVG Icons -->
+            <div class="social-links-grid">
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com/in/rajdeep-patel-b80b85341" target="_blank" rel="noopener noreferrer"
+                class="social-item magnetic" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <!-- GitHub -->
+              <a href="https://github.com/Rajdeeppatel1" target="_blank" rel="noopener noreferrer"
+                class="social-item magnetic" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+              </a>
+              <!-- Twitter/X -->
+              <a href="https://x.com/Rajdeep5085348" target="_blank" rel="noopener noreferrer"
+                class="social-item magnetic" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a href="https://instagram.com/rajdeepatel.ai" target="_blank" rel="noopener noreferrer"
+                class="social-item magnetic" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <!-- YouTube -->
+              <a href="https://youtube.com/@sygnifix" target="_blank" rel="noopener noreferrer"
+                class="social-item magnetic" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form Card -->
+          <div class="contact-form-container reveal-up">
+            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form glass-card">
+              <input type="hidden" name="access_key" value="ef1856f2-e4aa-4715-a9ec-0cc66a785ead" />
+              <input type="hidden" name="subject" value="New Portfolio Contact Message" />
+              <input type="hidden" name="from_name" value="Portfolio Contact" />
+              <input type="hidden" name="replyto" value="patelrajdeep537@gmail.com" />
+              <div class="card-glow"></div>
+
+              <div class="form-group">
+                <label for="form-name">Name</label>
+                <input type="text" id="form-name" name="name" placeholder="John Doe" required />
+                <span class="focus-border"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email">Email Address</label>
+                <input type="email" id="form-email" name="email" placeholder="john@example.com" required />
+                <span class="focus-border"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message">Message</label>
+                <textarea id="form-message" name="message" rows="5" placeholder="Let's build something awesome..."
+                  required></textarea>
+                <span class="focus-border"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit magnetic">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-container">
+        <p class="copyright">© 2026 Rajdeep Patel. All Rights Reserved.</p>
+        <p class="credit">Built by <a href="#home" class="magnetic text-glow">Rajdeep Patel</a> & Antigravity</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+  <!-- Application Logic Modules -->
+  <script type="module" src="/js/three-scene.js"></script>
+  <script type="module" src="/js/scroll.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>

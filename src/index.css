@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --neon-cyan: #00f3ff;
+  --neon-cyan-glow: rgba(0, 243, 255, 0.4);
+  --neon-green: #00ff41;
+  --neon-green-glow: rgba(0, 255, 65, 0.3);
+  --neon-pink: #ff007f;
+  
+  --bg-darker: #060606;
+  --bg-dark: #0e0e0e;
+  --bg-terminal: #090909;
+  --window-bg: rgba(12, 12, 12, 0.88);
+  --window-border: rgba(255, 255, 255, 0.06);
+  --window-border-focus: rgba(0, 243, 255, 0.65);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #8c8c8c;
+  --text-dim: #505050;
+  
+  --font-cyber: 'Syne', 'Poppins', sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+  --font-sans: 'Inter', sans-serif;
+
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-darker);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar override */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--window-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Subtle overlay grid lines */
+.hud-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Background overlay vignette */
+.crt-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center, 
+    transparent 40%, 
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+/* Custom Interactive Cursor (Stéphane Willems style) */
+.custom-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--neon-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  box-shadow: 0 0 8px var(--neon-cyan);
+  transition: width 0.15s, height 0.15s, background-color 0.15s;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+}
+
+/* Hover cursor scale state */
+.cursor-hover .custom-cursor {
+  width: 14px;
+  height: 14px;
+  background-color: var(--neon-cyan);
+}
+
+.cursor-hover .custom-cursor-follower {
+  width: 46px;
+  height: 46px;
+  border-color: var(--neon-cyan);
+  background-color: rgba(0, 243, 255, 0.05);
+}
+
+/* Glassmorphism Windows (Strap / Arch tile style) */
+.cyber-window {
+  background: var(--window-bg);
+  border: 1px solid var(--window-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cyber-window.focused {
+  border-color: var(--window-border-focus);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+.cyber-window-header {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--window-border);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  cursor: grab;
+}
+
+.cyber-window.focused .cyber-window-header {
+  background: rgba(0, 243, 255, 0.03);
+  border-bottom-color: rgba(0, 243, 255, 0.2);
+}
+
+.cyber-window-header:active {
+  cursor: grabbing;
+}
+
+/* 3D background canvas */
+.matrix-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+/* Terminal CLI styling overrides */
+.terminal-container {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background-color: var(--neon-cyan);
+  animation: cursor-blink 0.8s steps(2, start) infinite;
+  box-shadow: 0 0 4px var(--neon-cyan);
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+@keyframes cursor-blink {
+  to { visibility: hidden; }
+}
+
+/* Boot preloader orb (Stéphane style) */
+.orb-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.orb-loader {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.85) 80%);
+  border-radius: 50%;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.orb-loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border-bottom: 2px solid var(--neon-cyan);
+  animation: spin-orb 2.2s linear infinite;
+  box-shadow: 0 4px 10px rgba(0, 243, 255, 0.4);
+}
+
+.orb-loader::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border-radius: 50%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  animation: spin-orb-reverse 1.5s linear infinite;
+}
+
+@keyframes spin-orb {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-orb-reverse {
+  100% { transform: rotate(-360deg); }
+}
+
+/* Diagnostic boot line fade */
+.diagnostic-line {
+  animation: line-fade-in 0.2s ease-out forwards;
+}
+
+@keyframes line-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
