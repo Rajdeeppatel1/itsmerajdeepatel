@@ -6,6 +6,7 @@ import { HomeView } from './components/HomeView';
 import { AboutView } from './components/AboutView';
 import { ProjectsView } from './components/ProjectsView';
 import { ContactView } from './components/ContactView';
+import { AskRajdeepChat } from './components/AskRajdeepChat';
 
 export const App: React.FC = () => {
   const [bootComplete, setBootComplete] = useState(false);
@@ -113,6 +114,9 @@ export const App: React.FC = () => {
           )}
         </div>
       </main>
+
+      {/* Ask Rajdeep AI Portfolio Assistant Chatbot */}
+      <AskRajdeepChat currentView={currentView} onViewChange={setCurrentView} />
 
       {/* Minimal footer branding details */}
       <footer className="fixed bottom-0 left-0 w-full h-10 border-t border-white/5 bg-[#060606]/85 px-6 sm:px-12 flex justify-between items-center z-50 text-[8px] font-mono select-none tracking-wider text-[#505050]">
