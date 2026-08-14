@@ -2760,6 +2760,12 @@ html.light .mobile-link.active {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-width: 860px) {
+  .ai-chat-popup-label {
+    display: none !important;
+  }
+}
+
 @media (max-width: 480px) {
   .ai-chat-panel {
     bottom: 0;
@@ -2775,10 +2781,6 @@ html.light .mobile-link.active {
     bottom: 16px;
     right: 16px;
     gap: 8px;
-  }
-  .ai-chat-popup-label {
-    padding: 6px 10px;
-    font-size: 9px;
   }
   .ai-chat-btn {
     width: 48px;

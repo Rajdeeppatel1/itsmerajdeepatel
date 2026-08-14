@@ -153,6 +153,11 @@ export const AboutView: React.FC = () => {
               <h4 className="text-xs font-bold text-white mt-1 uppercase">Red Hat Linux Fundamentals (RH104)</h4>
             </div>
 
+            <div className="border border-white/5 bg-white/[0.01] p-4 rounded-sm flex flex-col justify-between hover:border-[#00f3ff]/30 transition-all">
+              <span className="text-[9px] font-mono text-[#00f3ff] uppercase tracking-wider">Microsoft Certified</span>
+              <h4 className="text-xs font-bold text-white mt-1 uppercase">Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</h4>
+            </div>
+
             <div className="border border-white/5 bg-white/[0.01] p-4 rounded-sm flex flex-col justify-between hover:border-[#00f3ff]/30 transition-all sm:col-span-2">
               <span className="text-[9px] font-mono text-[#00f3ff] uppercase tracking-wider">Google Cloud Platform</span>
               <h4 className="text-xs font-bold text-white mt-1 uppercase">Google Cloud Arcade Novice (Completed Labs + Swags)</h4>

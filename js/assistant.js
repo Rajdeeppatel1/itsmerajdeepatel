@@ -174,10 +174,49 @@ document.addEventListener("DOMContentLoaded", () => {
   chatLabel.addEventListener("click", () => togglePanel(true));
   chatClose.addEventListener("click", () => togglePanel(false));
 
+  let lastTopic = "";
+
+  const formatMessageText = (text) => {
+    let formatted = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    formatted = formatted.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    formatted = formatted.replace(/^• (.*?)$/gm, "<div style='margin-left: 8px; margin-top: 4px; display: list-item; list-style-type: disc;'>$1</div>");
+    formatted = formatted.replace(/\n/g, "<br>");
+    return formatted;
+  };
+
   // --- NLP Matcher ---
   const matchResponse = (query) => {
     const cleaned = query.toLowerCase().trim();
     const has = (...keywords) => keywords.some(k => cleaned.includes(k));
+
+    if (cleaned === "hi" || cleaned === "hello" || cleaned === "hey" || cleaned === "sup" || cleaned === "yo" || cleaned === "namaste") {
+      return {
+        text: "Hello! I am Rajdeep's portfolio assistant. 🤖\n\nHow can I help you today? You can ask me about my projects, skills, education, experience, or how we can collaborate!"
+      };
+    }
+    if (has("how are you", "how's it going", "how is it going")) {
+      return {
+        text: "I'm doing great, thank you for asking! Ready to help you explore Rajdeep's work and qualifications. What would you like to know?"
+      };
+    }
+    if (has("thank you", "thanks", "tanks", "ty")) {
+      return {
+        text: "You're very welcome! Let me know if you have any other questions about Rajdeep's portfolio."
+      };
+    }
+    if (has("bye", "goodbye", "see ya", "exit")) {
+      return {
+        text: "Goodbye! Thanks for visiting. Have an amazing day! 👋"
+      };
+    }
+    if (cleaned === "help" || has("what can you do", "instructions", "features")) {
+      return {
+        text: "I am an interactive AI assistant that knows everything about Rajdeep Patel. You can ask me:\n\n• **Skills**: 'What languages do you know?'\n• **Projects**: 'Tell me about OmniBiz or Sygnifix'\n• **Experience**: 'What is your background?'\n• **Education**: 'Where do you study?'\n• **Contact**: 'How can I reach you?'"
+      };
+    }
 
     const isPersonalContext = has(
       "rajdeep", "patel", "skill", "tech", "lang", "know", "code", "java", "c++", 
@@ -192,12 +231,26 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (!isPersonalContext) {
+      if (lastTopic === "skills" && has("more", "detail", "other")) {
+        lastTopic = "projects";
+        return {
+          text: "Besides those core skills, Rajdeep has built real-world projects applying them, such as OmniBiz AI (built in 7 hours) and the Sygnifix platform. Would you like to hear about his projects?",
+          actions: [{ label: "View Projects", actionType: "nav", payload: "#projects" }]
+        };
+      }
+      if (lastTopic === "projects" && has("more", "other", "next")) {
+        return {
+          text: "You can find all of Rajdeep's repositories directly on GitHub! Type 'github' or click below to check them out.",
+          actions: [{ label: "Go to GitHub", actionType: "link", payload: portfolioData.socialLinks.github }]
+        };
+      }
       return {
         text: "I’m here to help you explore Rajdeep’s portfolio. You can ask me about his projects, skills, experience, hackathons, education, or how to collaborate with him."
       };
     }
 
     if (has("who is", "about rajdeep", "tell me about", "who are you")) {
+      lastTopic = "about";
       return {
         text: `Rajdeep Patel is a B.Tech student specializing in AI/ML (currently in Semester 4) at TIT Excellence Bhopal. He is the Founder of SYGNIFIX, a selected Google Student Ambassador 2026, and a Miro Student Ambassador.\n\nHe is passionate about building autonomous AI integrations, full-stack systems, and learning in public.`,
         actions: [{ label: "View About Details", actionType: "nav", payload: "#about" }]
@@ -205,23 +258,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("cgpa", "grade", "marks", "gpa", "percentage")) {
+      lastTopic = "education";
       return { text: "I don't have that information in Rajdeep's portfolio yet." };
     }
 
     if (has("education", "study", "college", "university", "school", "tit")) {
+      lastTopic = "education";
       return {
         text: `Rajdeep is pursuing his B.Tech in CSE (Artificial Intelligence and Machine Learning) at TIT Excellence in Bhopal (Semester 4).\n\nHe is also active as a Google Student Ambassador and Miro Student Ambassador.`
       };
     }
 
     if (has("java")) {
+      lastTopic = "skills";
       return { text: `Yes, Rajdeep knows Java. He uses Java primarily for Data Structures and Algorithms (DSA) and solving programming problems.` };
     }
     if (has("c++", "cpp")) {
+      lastTopic = "skills";
       return { text: `Yes, Rajdeep knows C++. It is one of his core languages for foundational programming and software development.` };
     }
 
     if (has("skill", "technology", "technologies", "languages", "know", "stack", "tool")) {
+      lastTopic = "skills";
       const skills = portfolioData.skills;
       return {
         text: `Rajdeep's technical capabilities include:\n\n• **Core Languages**: ${skills.languages.join(", ")}\n• **Frameworks & Tools**: ${skills.frameworks.join(", ")}\n• **AI / ML Integration**: ${skills.aiMl.join(", ")}\n• **Cloud & Infrastructure**: ${skills.cloudInfrastructure.join(", ")}`,
@@ -230,6 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("sygnifix")) {
+      lastTopic = "projects";
       const proj = portfolioData.projects.find(p => p.title.toLowerCase().includes("sygnifix"));
       return {
         text: `**SYGNIFIX Solutions Platform** (founded by Rajdeep) is an autonomous SaaS architecture agency.\n\n• **Role**: Founder & Lead Architect\n• **Description**: ${proj.desc}\n• **Tech Stack**: ${proj.stack.join(", ")}`,
@@ -238,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("ai projects", "ml projects", "omnibiz", "senticheck", "sentiment")) {
+      lastTopic = "projects";
       return {
         text: `Rajdeep has built several AI/ML projects:\n\n1. **OmniBiz AI Enterprise**: An AI-powered retail business dashboard utilizing Express.js, Claude API, and Google APIs.\n2. **SentiCheck Sentiment Analyzer**: A text classification utility leveraging Hugging Face APIs.\n3. **SYGNIFIX Agentic Systems**: Custom LLM agents performing specialized autonomous work.`,
         actions: [{ label: "Show Projects Section", actionType: "nav", payload: "#projects" }]
@@ -245,6 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("project", "built", "created", "works", "portfolio site")) {
+      lastTopic = "projects";
       return {
         text: `Rajdeep has developed multiple projects under the SYGNIFIX banner and individual hackathons, including:\n\n• **OmniBiz AI Enterprise** (MLHacks)\n• **SYGNIFIX Solutions Platform** (Agency SaaS)\n• **SentiCheck Sentiment Analyzer** (AI/ML)\n• **Meridian Estates Page** (Frontend UI/UX)\n\nHe focuses on high-performance web systems and generative AI orchestration.`,
         actions: [{ label: "Go to Projects Section", actionType: "nav", payload: "#projects" }]
@@ -252,10 +313,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("hackathon", "mlhacks")) {
+      lastTopic = "projects";
       return { text: `Rajdeep participated in **MLHacks** (an individual hackathon) where he engineered **OmniBiz AI Enterprise**—a retail dashboard with 6 AI modules—in just ~7 hours, leveraging Express.js, Claude API, and Google APIs.` };
     }
 
     if (has("contact", "email", "reach", "message", "linkedin", "github", "twitter", "social", "instagram", "youtube")) {
+      lastTopic = "contact";
       const social = portfolioData.socialLinks;
       const acts = [{ label: "Contact Form", actionType: "nav", payload: "#contact" }];
       if (has("github")) acts.push({ label: "View GitHub", actionType: "link", payload: social.github });
@@ -272,6 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("intern", "internship", "hire", "job", "opportunity", "hiring")) {
+      lastTopic = "career";
       return {
         text: `Rajdeep is currently available for internship opportunities! He is interested in AI/ML engineering, full-stack development, and software engineer positions.\n\nHe brings robust hands-on cloud skills (Oracle AI, OCI GenAI, Red Hat, GCP) and custom application delivery under SYGNIFIX.`,
         actions: [{ label: "Contact Rajdeep", actionType: "nav", payload: "#contact" }]
@@ -279,6 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("startup", "cofounder", "collaborate", "collaboration", "contribute")) {
+      lastTopic = "career";
       return {
         text: `Rajdeep is highly interested in startup collaborations! With experience as the founder of SYGNIFIX and hosting developer meetups, he contributes expertise in:\n\n• AI/ML & LLM Agent integrations\n• Full-stack systems design\n• Rapid prototyping (built dashboards in ~7 hours)\n• Technical community building`,
         actions: [{ label: "Collaborate", actionType: "nav", payload: "#contact" }]
@@ -286,8 +351,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (has("why should i hire", "hire him", "why hire", "contribute")) {
+      lastTopic = "career";
       return {
-        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
+        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
         actions: [{ label: "Contact Details", actionType: "nav", payload: "#contact" }]
       };
     }
@@ -311,7 +377,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const bubble = document.createElement("div");
     bubble.className = "ai-chat-bubble";
-    bubble.innerText = text;
+    if (sender === "assistant") {
+      bubble.innerHTML = formatMessageText(text);
+    } else {
+      bubble.innerText = text;
+    }
     content.appendChild(bubble);
 
     if (actions && actions.length > 0) {
@@ -425,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let actions = [];
 
         if (opt === "Internship") {
-          text = `### 💼 Internship Brief for Rajdeep Patel\n\n• **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.\n• **Technical Skills**: Java (DSA), Python, Express.js, React.js, Google Cloud, APIs.\n• **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026.\n• **Certifications**: OCI Generative AI Professional.\n• **Projects**: OmniBiz AI (built in 7 hours).`;
+          text = `### 💼 Internship Brief for Rajdeep Patel\n\n• **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.\n• **Technical Skills**: Java (DSA), Python, Express.js, React.js, Google Cloud, APIs.\n• **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026.\n• **Certifications**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional.\n• **Projects**: OmniBiz AI (built in 7 hours).`;
           actions = [{ label: "Get In Touch", actionType: "nav", payload: "#contact" }];
         } else if (opt === "Collaboration") {
           text = `### 🤝 Collaboration Brief\n\n• **Focus**: Highly interested in working on open-source products, advanced developer toolings, or custom agency setups.\n• **Core Interests**: LLM Agentic pipelines, Miro workshop formats, and cloud systems automation.\n• **Experience**: Led community workshops as GSA 2026.`;

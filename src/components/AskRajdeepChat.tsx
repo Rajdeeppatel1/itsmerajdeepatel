@@ -224,7 +224,7 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
     // 13. Why should I hire / contributions
     if (has("why should i hire", "hire him", "why hire", "contribute")) {
       return {
-        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
+        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
         actions: [
           { label: "Contact Details", actionType: "nav", payload: "contact" }
         ]
@@ -280,7 +280,7 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
 • **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.
 • **Technical Skills**: Java (DSA), Python, Express.js, React.js, Google Cloud, APIs.
 • **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026, Miro Student Ambassador.
-• **Certifications**: OCI Generative AI Professional, Red Hat Linux Fundamentals.
+• **Certifications**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Red Hat Linux Fundamentals.
 • **Key Projects**: OmniBiz AI (built in 7 hours), SentiCheck Sentiment Analyzer.`;
           actionsList = [
             { label: "Hire Rajdeep", actionType: "nav", payload: "contact" },

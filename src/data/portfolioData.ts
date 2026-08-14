@@ -154,6 +154,7 @@ export const portfolioData: PortfolioData = {
     { provider: "Oracle Professional", title: "OCI Generative AI Professional" },
     { provider: "Oracle Agentic", title: "Oracle Agentic AI Foundations" },
     { provider: "Red Hat Enterprise Linux", title: "Red Hat Linux Fundamentals (RH104)" },
+    { provider: "Microsoft Certified", title: "Fabric Analytics Engineer Associate (DP-600)" },
     { provider: "Google Cloud Platform", title: "Google Cloud Arcade Novice (Completed Labs + Swags)" }
   ],
   activities: [
