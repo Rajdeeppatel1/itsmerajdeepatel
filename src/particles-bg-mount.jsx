@@ -34,18 +34,19 @@ function PortfolioParticlesBg() {
 
   return (
     <Particles
-      particleCount={isCompact ? 95 : 180}
+      particleCount={isCompact ? 50 : 180}
       particleSpread={10}
-      speed={0.08}
+      speed={isCompact ? 0.05 : 0.08}
       particleColors={['#ffffff']}
-      moveParticlesOnHover
+      moveParticlesOnHover={!isCompact}
       particleHoverFactor={0.5}
-      alphaParticles
-      particleBaseSize={95}
+      alphaParticles={!isCompact}
+      particleBaseSize={isCompact ? 75 : 95}
       sizeRandomness={1}
       cameraDistance={20}
-      glow={0.45}
-      twinkle={0.35}
+      pixelRatio={isCompact ? 1 : undefined}
+      glow={isCompact ? 0 : 0.45}
+      twinkle={isCompact ? 0.15 : 0.35}
       hoverEffect="parallax"
       clickBurst={false}
       opacity={0.75}

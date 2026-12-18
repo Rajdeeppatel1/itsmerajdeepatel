@@ -44,7 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (swarmRootEl && !isDisposed) {
+    const supportsCursorSwarm =
+      window.innerWidth >= 768 && (window.matchMedia?.('(pointer: fine)').matches ?? true);
+    if (swarmRootEl && supportsCursorSwarm && !isDisposed) {
       try {
         const { mountSwarmCursor } = await import('../src/swarm-cursor-mount.jsx');
         if (!isDisposed) unmountSwarmCursor = mountSwarmCursor(swarmRootEl);

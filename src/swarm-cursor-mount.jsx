@@ -6,7 +6,9 @@ function PortfolioSwarmCursor() {
   const [isLight, setIsLight] = useState(() =>
     document.documentElement.classList.contains('light')
   );
-  const [isCompact, setIsCompact] = useState(() => window.innerWidth < 768);
+  const [isCompact, setIsCompact] = useState(
+    () => window.innerWidth < 768 || !(window.matchMedia?.('(pointer: fine)').matches)
+  );
 
   useEffect(() => {
     const syncTheme = () => {
@@ -20,7 +22,9 @@ function PortfolioSwarmCursor() {
     });
 
     const onResize = () => {
-      setIsCompact(window.innerWidth < 768);
+      setIsCompact(
+        window.innerWidth < 768 || !(window.matchMedia?.('(pointer: fine)').matches)
+      );
     };
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -30,14 +34,16 @@ function PortfolioSwarmCursor() {
     };
   }, []);
 
+  if (isCompact) return null;
+
   return (
     <SwarmCursor
-      count={isCompact ? 260 : 650}
-      size={isCompact ? 2.2 : 2.6}
+      count={650}
+      size={2.6}
       shape="dot"
       color={isLight ? '#7c3aed' : '#a855f7'}
       accentColor={isLight ? '#0284c7' : '#38bdf8'}
-      spread={isCompact ? 68 : 92}
+      spread={92}
       speed={1}
       swirl={0.65}
       tail={0.55}

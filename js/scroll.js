@@ -10,10 +10,12 @@ export class ScrollManager {
   }
 
   init() {
-    this.hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
-    this.hasLenis = typeof Lenis !== 'undefined';
+    const isDesktopFine =
+      window.innerWidth >= 768 && (window.matchMedia?.('(pointer: fine)').matches ?? true);
+    this.hasGsap = isDesktopFine && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+    this.hasLenis = isDesktopFine && typeof Lenis !== 'undefined';
 
-    // 1. Initialize Lenis Smooth Scroll (or native smooth fallback)
+    // 1. Initialize Lenis Smooth Scroll on desktop only (native touch scroll on mobile for 60fps smoothness)
     this.initLenis();
 
     // 2. Register GSAP ScrollTrigger when available

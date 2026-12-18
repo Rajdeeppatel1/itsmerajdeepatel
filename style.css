@@ -4045,4 +4045,56 @@ html.light .ai-chat-typing span {
   }
 }
 
+/* MOBILE COMPOSITING & 60FPS SCROLL OPTIMIZATIONS */
+@media (max-width: 768px), (hover: none) {
+  .grain {
+    display: none;
+  }
+
+  .glass-card,
+  .btn-secondary,
+  .header.scrolled,
+  .dock,
+  .sound,
+  .hero-avatar,
+  .gallery-cat-badge,
+  .gallery-hosted-pill,
+  .ai-chat-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .glass-card {
+    background: rgba(14, 14, 21, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .header.scrolled {
+    background-color: rgba(5, 5, 8, 0.96);
+  }
+
+  .dock,
+  .sound {
+    background: rgba(14, 14, 22, 0.94);
+  }
+
+  html.light .glass-card {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  html.light .dock,
+  html.light .sound {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .projects-section,
+  .highlights-section,
+  .skills-section,
+  .certifications-section,
+  .contact-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+}
+
 
