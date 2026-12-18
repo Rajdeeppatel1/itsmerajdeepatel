@@ -1301,18 +1301,18 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 1359px) {
   .header .nav {
-    padding-right: 68px;
+    padding-right: 62px;
   }
   #spiderman-container {
-    right: 12px;
-    width: 56px;
+    right: 8px;
+    width: 48px;
   }
   .web-line {
-    height: 22px;
+    height: 16px;
   }
   .spiderman-body svg,
   .spiderman-3d-img {
-    width: 54px;
+    width: 46px;
   }
 }
 
@@ -2610,8 +2610,8 @@ html.light .mobile-link.active {
   z-index: 10010;
   width: 92vw;
   max-width: 360px;
-  height: min(455px, calc(100vh - 165px));
-  max-height: calc(100vh - 165px);
+  height: min(440px, calc(100vh - 190px));
+  max-height: calc(100vh - 190px);
   background-color: rgba(5, 5, 8, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
