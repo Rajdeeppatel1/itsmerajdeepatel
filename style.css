@@ -70,8 +70,8 @@ body {
   pointer-events: none;
 }
 
-/* DARK-THEME SHAPEGRID BACKGROUND (BLACK BG BELOW HERO ONLY) */
-#shape-grid-root {
+/* DARK-THEME WHITE PARTICLES BACKGROUND (BLACK BG BELOW HERO ONLY) */
+#particles-bg-root {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -80,7 +80,7 @@ body {
   pointer-events: none;
 }
 
-html.light #shape-grid-root {
+html.light #particles-bg-root {
   display: none;
 }
 

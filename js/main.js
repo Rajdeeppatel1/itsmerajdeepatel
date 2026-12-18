@@ -16,11 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Upgrade non-blocking stylesheets (fonts & custom cursor) immediately after DOM parse
   activateDeferredStyles();
 
-  // 0. Defer React Bits SwarmCursor & Dark-Theme ShapeGrid until after first paint so Hero opens instantaneously
+  // 0. Defer React Bits SwarmCursor & Dark-Theme Particles until after first paint so Hero opens instantaneously
   const swarmRootEl = document.getElementById('swarm-cursor-root');
-  const shapeGridRootEl = document.getElementById('shape-grid-root');
+  const particlesRootEl = document.getElementById('particles-bg-root');
   let unmountSwarmCursor = null;
-  let unmountShapeGrid = null;
+  let unmountParticlesBg = null;
   let isDisposed = false;
 
   const scheduleAfterFirstPaint = (cb) => {
@@ -35,12 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   scheduleAfterFirstPaint(async () => {
     if (isDisposed) return;
-    if (shapeGridRootEl) {
+    if (particlesRootEl) {
       try {
-        const { mountShapeGrid } = await import('../src/shape-grid-mount.jsx');
-        if (!isDisposed) unmountShapeGrid = mountShapeGrid(shapeGridRootEl);
+        const { mountParticlesBg } = await import('../src/particles-bg-mount.jsx');
+        if (!isDisposed) unmountParticlesBg = mountParticlesBg(particlesRootEl);
       } catch (error) {
-        console.warn('ShapeGrid background initialization failed:', error);
+        console.warn('Particles background initialization failed:', error);
       }
     }
 
@@ -58,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
     isDisposed = true;
     unmountSwarmCursor?.();
     unmountSwarmCursor = null;
-    unmountShapeGrid?.();
-    unmountShapeGrid = null;
+    unmountParticlesBg?.();
+    unmountParticlesBg = null;
   };
   window.addEventListener('pagehide', cleanupOverlays, { once: true });
   if (import.meta.hot) {

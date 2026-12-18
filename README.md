@@ -7,9 +7,9 @@ Interactive developer portfolio for **Rajdeep Patel** — AI/ML Engineer, Founde
 ## Features
 
 - **Interactive Visual Layers**
-  - **ShapeGrid Background (React Bits)**: Animated diagonal square grid rendered on the dark theme below the Hero section with white hover borders, white fill highlight, and click-cascade ripples (`src/components/ShapeGrid.jsx`). Automatically disabled in Light Theme and masked behind the Hero section.
+  - **White Particles Background (React Bits)**: 3D twinkling white particle field rendered on the dark theme below the Hero section (`src/components/Particles.jsx`). Automatically disabled in Light Theme and masked behind the Hero section.
   - **SwarmCursor Overlay (React Bits)**: WebGL2 liquid particle swarm tracking cursor movement and pouring around hovered links and buttons (`src/components/SwarmCursor.jsx`), paired with the 32px animated **GTA 6 Night Drive** pointer cursor.
-  - **Draggable 3D Spider-Man Theme Toggle**: Interactive pull-to-toggle Spider-Man switch in the header that switches cleanly between **Dark Theme** (Iron Man hero backdrop + ShapeGrid) and **Light Theme** (Spider-Man hero backdrop).
+  - **Draggable 3D Spider-Man Theme Toggle**: Interactive pull-to-toggle Spider-Man switch in the header that switches cleanly between **Dark Theme** (Iron Man hero backdrop + White Particles) and **Light Theme** (Spider-Man hero backdrop).
   - **Interactive 3D Rubik's Cube**: Draggable multi-face role showcase in the Experience section.
 
 - **Ask Rajdeep AI Assistant (`/api/chat` + Offline Brain)**
@@ -35,7 +35,7 @@ Interactive developer portfolio for **Rajdeep Patel** — AI/ML Engineer, Founde
 
 - **Performance, Responsiveness & Security**
   - Verified across mobile (`360px`, `390px`), tablet (`768px`), laptop (`1024px`), and desktop (`1440px`) viewports with zero horizontal overflow or floating-element overlaps.
-  - Non-blocking deferred external fonts/stylesheets, preloaded Hero LCP portrait, lazy code-split React WebGL chunks (`57.84 kB` initial JS entry), and native Scroll/IntersectionObserver fallbacks if CDNs are unavailable.
+  - Non-blocking deferred external fonts/stylesheets, preloaded Hero LCP portrait, lazy code-split React WebGL overlays (`58.06 kB` initial JS entry), and native Scroll/IntersectionObserver fallbacks if CDNs are unavailable.
   - Hardened with Content Security Policy (`index.html`), `vercel.json` HTTP security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS), and structured SEO (`JSON-LD`, Open Graph, `robots.txt`, `sitemap.xml`).
 
 ---
@@ -46,7 +46,7 @@ Interactive developer portfolio for **Rajdeep Patel** — AI/ML Engineer, Founde
 |-------|-------------|
 | **Markup & Styling** | HTML5, Vanilla CSS3 (`style.css`), Responsive Grid & Flexbox, Custom CSS Variables |
 | **Core Logic** | Vanilla ES Modules (`js/main.js`, `js/scroll.js`, `js/gallery.js`, `js/assistant.js`) |
-| **Interactive Components** | React `19.2`, React DOM `19.2`, React Bits (`ShapeGrid`, `SwarmCursor`), Three.js `0.184` |
+| **Interactive Components** | React `19.2`, React DOM `19.2`, React Bits (`Particles`, `SwarmCursor`), Three.js `0.184` |
 | **Motion & Scrolling** | GSAP `3.12.2` + `ScrollTrigger`, Lenis `1.0.19` (with native smooth scroll fallback) |
 | **AI Assistant Backend** | Node.js / Vercel Serverless Function (`api/chat.js`), Google Gemini API (`gemini-2.5-flash`) |
 | **Build & Tooling** | Vite `8.0`, `@vitejs/plugin-react`, TypeScript `6.0`, Tailwind CSS `4.3`, ESLint `10.3` |
@@ -63,7 +63,7 @@ portfolio/
 ├── js/
 │   ├── assistant.js            # Ask Rajdeep UI, formatted renderer & offline fallback knowledge engine
 │   ├── gallery.js              # Highlights/Meetups/Speaking bento grid, filters & multi-photo lightbox
-│   ├── main.js                 # App bootstrap, deferred CSS, lazy ShapeGrid/SwarmCursor mounts, music & UI toggles
+│   ├── main.js                 # App bootstrap, deferred CSS, lazy Particles/SwarmCursor mounts, music & UI toggles
 │   └── scroll.js               # Lenis + GSAP ScrollTrigger orchestration with native browser fallbacks
 ├── public/
 │   ├── audio/
@@ -76,9 +76,9 @@ portfolio/
 │   └── sitemap.xml
 ├── src/
 │   ├── components/
-│   │   ├── ShapeGrid.jsx / .css    # React Bits ShapeGrid dark-theme interactive background
+│   │   ├── Particles.jsx / .css    # React Bits WebGL2 white particles dark-theme background
 │   │   └── SwarmCursor.jsx / .css  # React Bits WebGL2 SwarmCursor overlay
-│   ├── shape-grid-mount.jsx    # Theme-aware ShapeGrid wrapper
+│   ├── particles-bg-mount.jsx  # Theme-aware white Particles wrapper
 │   └── swarm-cursor-mount.jsx  # Theme-aware SwarmCursor wrapper
 ├── index.html                  # Main portfolio page, CSP, SEO meta & JSON-LD structured data
 ├── style.css                   # Theme tokens, layout, responsive breakpoints & animations
@@ -130,7 +130,7 @@ Outputs the production static bundle into `dist/`.
 - **Events Hosted, Meetups & Speaking Gallery**: Add photos to `public/images/gallery/` and register/edit cards in `js/gallery.js` (`galleryItems`).
 - **Background Music Segment**: Replace `public/audio/theme-song.mp3` and adjust `SEGMENT_START` / `SEGMENT_END` (in seconds) inside `setupMusicToggle()` in `js/main.js`.
 - **Ask Rajdeep Knowledge Base**: Update `PORTFOLIO_SYSTEM_INSTRUCTION` in `api/chat.js` and `portfolioData` / `matchResponse()` in `js/assistant.js`.
-- **Background Grid & Swarm Cursor**: Adjust `<ShapeGrid />` props in `src/shape-grid-mount.jsx` and `<SwarmCursor />` props in `src/swarm-cursor-mount.jsx`.
+- **Background Particles & Swarm Cursor**: Adjust `<Particles />` props in `src/particles-bg-mount.jsx` and `<SwarmCursor />` props in `src/swarm-cursor-mount.jsx`.
 
 ---
 
