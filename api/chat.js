@@ -31,7 +31,7 @@ Portfolio Knowledge Base:
 - Skills & Tech Stack:
   • Languages: Java (DSA), C++, Python, HTML5, CSS3, JavaScript (ES6+), TypeScript
   • Frameworks & Libraries: React.js, Express.js, Node.js, Three.js, GSAP, Tailwind CSS, FastAPI, Miro
-  • AI / ML: Claude API, Gemini API, Hugging Face API, AI Agents, LLM Prompt Engineering, Agentic AI
+  • AI / ML: Claude Code, Claude API, Gemini API, Hugging Face API, AI Agents, LLM Prompt Engineering, Agentic AI
   • Cloud & Tools: Google Cloud Platform (GCP), Microsoft Azure, Red Hat Linux, Git / GitHub, VS Code, Google APIs
 - Projects:
   1. SkillNav — Inclusive Career Navigator (Skills-first, bias-aware career matching & counterfactual fairness platform built with React, FastAPI, Gemini AI, WCAG 2.1 AA; https://workforce-inclusive-platform-sap-ha.vercel.app/onboarding)

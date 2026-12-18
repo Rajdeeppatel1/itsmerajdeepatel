@@ -55,7 +55,7 @@ const portfolioData = {
   skills: {
     languages: ["Java (DSA)", "C++", "Python", "HTML", "CSS", "JavaScript (In progress)"],
     frameworks: ["Express.js", "Node.js", "React.js", "Three.js", "Tailwind CSS", "Miro (Visual Collab)"],
-    aiMl: ["Claude API", "Gemini API", "Hugging Face API", "AI Agents", "LLM Prompt Engineering", "Agentic AI"],
+    aiMl: ["Claude Code", "Claude API", "Gemini API", "Hugging Face API", "AI Agents", "LLM Prompt Engineering", "Agentic AI"],
     cloudInfrastructure: ["Google Cloud Platform", "Azure Cloud", "Red Hat Linux", "Git / GitHub", "VS Code", "Google APIs"]
   },
   projects: [
