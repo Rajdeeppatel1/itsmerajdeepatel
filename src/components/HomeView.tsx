@@ -32,7 +32,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDiscover }) => {
           <p 
             className="text-[10px] sm:text-xs font-semibold text-[#00f3ff] tracking-[0.2em] uppercase font-mono"
           >
-            AI/ML Student | Founder @SYGNIFIX | Google & Miro Student Ambassador
+            AI/ML Student | Founder @SYGNIFIX | Google Student &amp; Miro Meetup Ambassador
           </p>
 
           <p className="text-xs sm:text-sm text-[#8c8c8c] font-light leading-relaxed max-w-xl mx-auto lg:mx-0">

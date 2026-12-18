@@ -6,6 +6,7 @@ import { HomeView } from './components/HomeView';
 import { AboutView } from './components/AboutView';
 import { ProjectsView } from './components/ProjectsView';
 import { ContactView } from './components/ContactView';
+import { HighlightsView } from './components/HighlightsView';
 import { AskRajdeepChat } from './components/AskRajdeepChat';
 
 export const App: React.FC = () => {
@@ -108,6 +109,9 @@ export const App: React.FC = () => {
           )}
           {currentView === 'projects' && (
             <ProjectsView />
+          )}
+          {(currentView === 'highlights' || currentView === 'gallery') && (
+            <HighlightsView />
           )}
           {currentView === 'contact' && (
             <ContactView />

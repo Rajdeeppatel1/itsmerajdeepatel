@@ -41,7 +41,7 @@ export const ProjectsView: React.FC = () => {
       num: '05',
       title: 'Personal AI Portfolio Hub',
       role: 'Core Developer',
-      desc: 'Live interactive portfolio website tracking professional milestones, Google/Miro student ambassador updates, and software architectures.',
+      desc: 'Live interactive portfolio website tracking professional milestones, Google Student & Miro Meetup Ambassador updates, and software architectures.',
       stack: ['HTML', 'CSS', 'JAVASCRIPT', 'THREE.JS', 'VITE.JS'],
       url: 'https://rajdeeppatel1.github.io/.aiportfolio/',
       status: 'LIVE',

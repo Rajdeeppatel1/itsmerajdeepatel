@@ -1,27 +1,75 @@
 // js/main.js
-// Main entry point - orchestrates initialization of 3D elements, smooth scroll, cursors, and mobile menus.
+// Main entry point - orchestrates initialization of SwarmCursor, smooth scroll, cursors, and mobile menus.
 
-import { ThreeBackground } from './three-scene.js';
 import { ScrollManager } from './scroll.js';
+import { initGallery } from './gallery.js';
+
+function activateDeferredStyles() {
+  document.querySelectorAll('link[data-defer-css]').forEach((link) => {
+    if (link.media !== 'all') {
+      link.media = 'all';
+    }
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Portfolio initialized — modern, minimalist, 3D aesthetics active.');
+  // Upgrade non-blocking stylesheets (fonts & custom cursor) immediately after DOM parse
+  activateDeferredStyles();
 
-  // 1. Initialize Three.js Background Elements
-  let threeBg = null;
-  try {
-    threeBg = new ThreeBackground();
-  } catch (error) {
-    console.error('Three.js background initialization failed:', error);
+  // 0. Defer React Bits SwarmCursor & Dark-Theme ShapeGrid until after first paint so Hero opens instantaneously
+  const swarmRootEl = document.getElementById('swarm-cursor-root');
+  const shapeGridRootEl = document.getElementById('shape-grid-root');
+  let unmountSwarmCursor = null;
+  let unmountShapeGrid = null;
+  let isDisposed = false;
+
+  const scheduleAfterFirstPaint = (cb) => {
+    requestAnimationFrame(() => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(cb, { timeout: 250 });
+      } else {
+        setTimeout(cb, 32);
+      }
+    });
+  };
+
+  scheduleAfterFirstPaint(async () => {
+    if (isDisposed) return;
+    if (shapeGridRootEl) {
+      try {
+        const { mountShapeGrid } = await import('../src/shape-grid-mount.jsx');
+        if (!isDisposed) unmountShapeGrid = mountShapeGrid(shapeGridRootEl);
+      } catch (error) {
+        console.warn('ShapeGrid background initialization failed:', error);
+      }
+    }
+
+    if (swarmRootEl && !isDisposed) {
+      try {
+        const { mountSwarmCursor } = await import('../src/swarm-cursor-mount.jsx');
+        if (!isDisposed) unmountSwarmCursor = mountSwarmCursor(swarmRootEl);
+      } catch (error) {
+        console.warn('SwarmCursor initialization failed:', error);
+      }
+    }
+  });
+
+  const cleanupOverlays = () => {
+    isDisposed = true;
+    unmountSwarmCursor?.();
+    unmountSwarmCursor = null;
+    unmountShapeGrid?.();
+    unmountShapeGrid = null;
+  };
+  window.addEventListener('pagehide', cleanupOverlays, { once: true });
+  if (import.meta.hot) {
+    import.meta.hot.dispose(cleanupOverlays);
   }
 
-  // 2. Initialize Custom Cursor Ring & Dot Followers
-  initCustomCursor();
-
-  // 3. Initialize Lenis + GSAP ScrollManager
+  // 2. Initialize Lenis + GSAP ScrollManager
   let scrollManager = null;
   try {
-    scrollManager = new ScrollManager(threeBg);
+    scrollManager = new ScrollManager(null);
   } catch (error) {
     console.error('GSAP / Lenis ScrollManager initialization failed:', error);
   }
@@ -46,6 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Setup Polaroid click state toggle
   setupPolaroidClick();
+
+  // 11. Setup Highlights & Gallery Bento Grid & Lightbox
+  try {
+    initGallery();
+  } catch (error) {
+    console.error('Gallery initialization failed:', error);
+  }
 });
 
 function setupMobileMenu() {
@@ -58,7 +113,7 @@ function setupMobileMenu() {
   const toggleMenu = () => {
     navToggle.classList.toggle('active');
     mobileMenu.classList.toggle('active');
-    
+
     // Toggle body overflow to prevent background scrolling when menu is open
     if (mobileMenu.classList.contains('active')) {
       document.body.style.overflow = 'hidden';
@@ -83,22 +138,43 @@ function setupContactForm() {
   const contactForm = document.querySelector('.contact-form');
   if (!contactForm) return;
 
+  let isSubmitting = false;
+
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault(); // Stop standard form submission redirect
+    if (isSubmitting) return;
+
+    const formData = new FormData(contactForm);
+    // Honeypot check: silently ignore automated bot submissions
+    if (formData.get('botcheck')) {
+      contactForm.reset();
+      return;
+    }
+
+    const name = String(formData.get('name') || '').trim().slice(0, 100);
+    const email = String(formData.get('email') || '').trim().slice(0, 160);
+    const message = String(formData.get('message') || '').trim().slice(0, 2000);
+    if (!name || !email || !message) return;
 
     const submitBtn = contactForm.querySelector('.btn-submit');
     const submitSpan = submitBtn.querySelector('span');
     const originalText = submitSpan.textContent;
 
+    isSubmitting = true;
+    submitBtn.disabled = true;
     submitSpan.textContent = 'Sending Message...';
     submitBtn.style.opacity = '0.75';
-    
+
     // Construct Form Data to send to Web3Forms
-    const formData = new FormData(contactForm);
     const formObject = {};
     formData.forEach((value, key) => {
-      formObject[key] = value;
+      if (key !== 'botcheck') {
+        formObject[key] = typeof value === 'string' ? value.trim() : value;
+      }
     });
+    formObject.name = name;
+    formObject.email = email;
+    formObject.message = message;
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -108,33 +184,32 @@ function setupContactForm() {
       },
       body: JSON.stringify(formObject)
     })
-    .then(async (response) => {
-      let json = await response.json();
-      if (response.status === 200) {
-        submitSpan.textContent = 'Thank you!';
-        submitBtn.style.background = 'linear-gradient(135deg, #22c55e 0%, #10b981 100%)'; // Success Green
-        submitBtn.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.4)';
-      } else {
-        console.error('Web3Forms Error:', json);
-        submitSpan.textContent = 'Error!';
+      .then(async (response) => {
+        if (response.status === 200) {
+          submitSpan.textContent = 'Thank you!';
+          submitBtn.style.background = 'linear-gradient(135deg, #22c55e 0%, #10b981 100%)'; // Success Green
+          submitBtn.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.4)';
+        } else {
+          submitSpan.textContent = 'Error!';
+          submitBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'; // Error Red
+        }
+      })
+      .catch(() => {
+        submitSpan.textContent = 'Network Error!';
         submitBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'; // Error Red
-      }
-    })
-    .catch((error) => {
-      console.error('Web3Forms Network Error:', error);
-      submitSpan.textContent = 'Network Error!';
-      submitBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'; // Error Red
-    })
-    .then(() => {
-      // Reset form and styles after delay
-      setTimeout(() => {
-        contactForm.reset();
-        submitSpan.textContent = originalText;
-        submitBtn.style.background = '';
-        submitBtn.style.boxShadow = '';
-        submitBtn.style.opacity = '';
-      }, 2500);
-    });
+      })
+      .then(() => {
+        // Reset form and styles after delay
+        setTimeout(() => {
+          contactForm.reset();
+          submitSpan.textContent = originalText;
+          submitBtn.style.background = '';
+          submitBtn.style.boxShadow = '';
+          submitBtn.style.opacity = '';
+          submitBtn.disabled = false;
+          isSubmitting = false;
+        }, 2500);
+      });
   });
 }
 
@@ -149,6 +224,7 @@ function setupSpidermanPull() {
   let startY = 0;
   let currentY = 0;
   let isDragging = false;
+  const getBaseWebHeight = () => (window.innerWidth <= 860 ? 14 : 60);
 
   const dragStart = (e) => {
     isDragging = true;
@@ -159,7 +235,7 @@ function setupSpidermanPull() {
 
   const dragMove = (e) => {
     if (!isDragging) return;
-    
+
     // Prevent default scrolling on mobile drag
     if (e.cancelable) e.preventDefault();
 
@@ -174,18 +250,20 @@ function setupSpidermanPull() {
 
     // Translate Spiderman and stretch the web line
     body.style.transform = `translateY(${dy}px)`;
-    webLine.style.height = `${60 + dy}px`;
+    webLine.style.height = `${getBaseWebHeight() + dy}px`;
   };
 
   const dragEnd = () => {
     if (!isDragging) return;
     isDragging = false;
+    const baseHeight = getBaseWebHeight();
 
     // Trigger theme toggle if pulled past threshold (60px)
     if (currentY > 60) {
       const isLight = document.documentElement.classList.toggle('light');
       document.documentElement.classList.toggle('dark', !isLight);
     }
+    currentY = 0;
 
     // Spring animation snap back using GSAP if loaded
     if (typeof gsap !== 'undefined') {
@@ -195,18 +273,16 @@ function setupSpidermanPull() {
         ease: 'elastic.out(1.2, 0.4)'
       });
       gsap.to(webLine, {
-        height: 60,
+        height: baseHeight,
         duration: 0.6,
         ease: 'elastic.out(1.2, 0.4)'
       });
     } else {
       body.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
       webLine.style.transition = 'height 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
-      body.style.transform = 'translateY(0px)';
-      webLine.style.height = '60px';
+      body.style.transform = 'translateY(0)';
+      webLine.style.height = `${baseHeight}px`;
     }
-
-    currentY = 0;
   };
 
   // Mouse Events
@@ -220,216 +296,184 @@ function setupSpidermanPull() {
   window.addEventListener('touchend', dragEnd);
 }
 
-function initCustomCursor() {
-  const cursorDot = document.querySelector('.custom-cursor-dot');
-  const cursorRing = document.querySelector('.custom-cursor-ring');
-  
-  if (!cursorDot || !cursorRing) return;
-
-  const isMobile = window.innerWidth < 768 || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  if (isMobile) {
-    cursorDot.style.display = 'none';
-    cursorRing.style.display = 'none';
-    return;
-  }
-
-  let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
-  });
-
-  window.addEventListener('mousedown', () => {
-    document.body.classList.add('cursor-clicking');
-  });
-
-  window.addEventListener('mouseup', () => {
-    document.body.classList.remove('cursor-clicking');
-  });
-
-  const updateRing = () => {
-    ringX += (mouseX - ringX) * 0.15;
-    ringY += (mouseY - ringY) * 0.15;
-
-    cursorRing.style.left = `${ringX}px`;
-    cursorRing.style.top = `${ringY}px`;
-
-    requestAnimationFrame(updateRing);
-  };
-  updateRing();
-
-  window.addEventListener('mouseover', (e) => {
-    const target = e.target;
-    if (
-      target.tagName === 'BUTTON' || 
-      target.tagName === 'A' || 
-      target.closest('button') || 
-      target.closest('a') ||
-      target.classList.contains('magnetic') ||
-      target.closest('.magnetic') ||
-      target.classList.contains('skill-tag') ||
-      target.closest('.glass-card')
-    ) {
-      document.body.classList.add('cursor-hover');
-    } else {
-      document.body.classList.remove('cursor-hover');
-    }
-  });
-}
-
 function setupMusicToggle() {
   const soundBtn = document.getElementById('sound');
   if (!soundBtn) return;
 
-  let audioCtx = null;
-  let masterGainNode = null;
+  const TRACK_SRC = '/audio/theme-song.mp3';
+  const SEGMENT_START = 24;
+  const SEGMENT_END = 50;
+  const TARGET_VOLUME = 0.85;
+
+  let audio = null;
   let isPlaying = false;
-  let oscillatorInterval = null;
+  let fadeRaf = null;
+  let loadPromise = null;
 
-  const playSynthGroove = async () => {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      masterGainNode = audioCtx.createGain();
-      masterGainNode.connect(audioCtx.destination);
-    }
-    
-    // Resume context if suspended
-    if (audioCtx.state === 'suspended') {
-      await audioCtx.resume();
-    }
-    
-    // Set master volume to audible level
-    masterGainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-    masterGainNode.gain.linearRampToValueAtTime(1, audioCtx.currentTime + 0.1);
-
-    let step = 0;
-    
-    // Soothing ambient chord progression (sine waves)
-    const chords = [
-      [130.81, 164.81, 196.00, 246.94], // Cmaj7
-      [110.00, 130.81, 164.81, 196.00], // Am7
-      [87.31, 110.00, 130.81, 164.81],  // Fmaj7
-      [98.00, 123.47, 146.83, 174.61]   // G7
-    ];
-    
-    // Pentatonic scale notes for random chime bells
-    const melodyNotes = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-
-    // Swelling soft pad synth note
-    const playPadNote = (freq, duration) => {
-      if (!audioCtx || audioCtx.state === 'suspended') return;
-      const osc = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      
-      // Swell attack and exponential release decay
-      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-      gainNode.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.6); 
-      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-      osc.connect(gainNode);
-      gainNode.connect(masterGainNode);
-      
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    };
-
-    // Soft sparkling bell chime
-    const playChimeNote = (freq) => {
-      if (!audioCtx || audioCtx.state === 'suspended') return;
-      const osc = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      
-      // Fast attack, long smooth decay
-      gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.0);
-
-      osc.connect(gainNode);
-      gainNode.connect(masterGainNode);
-      
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.0);
-    };
-
-    // Progression runner
-    const playNextBar = () => {
-      if (!audioCtx || audioCtx.state === 'suspended') return;
-      const currentChord = chords[step % chords.length];
-      currentChord.forEach(freq => playPadNote(freq, 3.8));
-      step++;
-    };
-
-    // Random chime runner
-    const playRandomChime = () => {
-      if (!audioCtx || audioCtx.state === 'suspended') return;
-      // 65% chance for a sparse, natural breeze bell chime
-      if (Math.random() < 0.65) {
-        const randNote = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
-        playChimeNote(randNote);
-      }
-    };
-
-    // Run first notes immediately
-    playNextBar();
-    playRandomChime();
-
-    // Trigger pad chords every 4 seconds, chimes every 1.6 seconds
-    const padInterval = setInterval(playNextBar, 4000);
-    const chimeInterval = setInterval(playRandomChime, 1600);
-
-    // Save clearing callbacks
-    oscillatorInterval = {
-      clear: () => {
-        clearInterval(padInterval);
-        clearInterval(chimeInterval);
-      }
-    };
+  const syncButtonUI = (playing) => {
+    soundBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    soundBtn.classList.toggle('playing', playing);
+    const hint = soundBtn.querySelector('.sound-hint');
+    if (hint) hint.textContent = playing ? 'mute' : 'play';
   };
 
-  const stopSynthGroove = () => {
-    if (oscillatorInterval && typeof oscillatorInterval.clear === 'function') {
-      oscillatorInterval.clear();
-      oscillatorInterval = null;
+  const cancelFade = () => {
+    if (fadeRaf !== null) {
+      cancelAnimationFrame(fadeRaf);
+      fadeRaf = null;
     }
-    if (masterGainNode && audioCtx) {
-      // Fade out quickly to avoid clicks
-      masterGainNode.gain.setValueAtTime(masterGainNode.gain.value, audioCtx.currentTime);
-      masterGainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.15);
-    }
-    // Suspend audio context to release hardware resources and guarantee silence
-    setTimeout(() => {
-      if (audioCtx && audioCtx.state === 'running' && !isPlaying) {
-        audioCtx.suspend();
+  };
+
+  const fadeVolume = (from, to, durationMs, onDone) => {
+    cancelFade();
+    if (!audio) return;
+    const start = performance.now();
+    audio.volume = from;
+
+    const tick = (now) => {
+      if (!audio) return;
+      const t = Math.min(1, (now - start) / durationMs);
+      audio.volume = from + (to - from) * t;
+      if (t < 1) {
+        fadeRaf = requestAnimationFrame(tick);
+      } else {
+        fadeRaf = null;
+        if (onDone) onDone();
       }
-    }, 160);
+    };
+
+    fadeRaf = requestAnimationFrame(tick);
+  };
+
+  const resetPlaybackState = () => {
+    cancelFade();
+    isPlaying = false;
+    syncButtonUI(false);
+    if (audio) {
+      audio.pause();
+    }
+  };
+
+  const getAudio = () => {
+    if (audio) return audio;
+
+    audio = new Audio(TRACK_SRC);
+    audio.preload = 'none';
+    audio.volume = 0;
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio || !isPlaying || audio.muted) return;
+      if (audio.currentTime >= SEGMENT_END) {
+        audio.currentTime = SEGMENT_START;
+      } else if (audio.currentTime < SEGMENT_START - 0.1) {
+        audio.currentTime = SEGMENT_START;
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      if (!audio || !isPlaying) return;
+      audio.currentTime = SEGMENT_START;
+      audio.play().catch(resetPlaybackState);
+    });
+
+    audio.addEventListener('error', resetPlaybackState);
+    return audio;
+  };
+
+  const ensureMetadataLoaded = (el) => {
+    if (el.readyState >= 1) return Promise.resolve();
+    if (loadPromise) return loadPromise;
+
+    loadPromise = new Promise((resolve, reject) => {
+      const onLoaded = () => {
+        cleanup();
+        resolve();
+      };
+      const onError = () => {
+        cleanup();
+        reject(new Error('Failed to load audio metadata'));
+      };
+      const cleanup = () => {
+        el.removeEventListener('loadedmetadata', onLoaded);
+        el.removeEventListener('error', onError);
+        loadPromise = null;
+      };
+      el.addEventListener('loadedmetadata', onLoaded, { once: true });
+      el.addEventListener('error', onError, { once: true });
+    });
+
+    return loadPromise;
+  };
+
+  const seekToSegmentStart = (el) => {
+    if (el.currentTime >= SEGMENT_START && el.currentTime < SEGMENT_END - 0.25) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('seeked', finish);
+        resolve();
+      };
+      el.addEventListener('seeked', finish, { once: true });
+      el.currentTime = SEGMENT_START;
+      setTimeout(finish, 300);
+    });
+  };
+
+  const startTrack = async () => {
+    const el = getAudio();
+    cancelFade();
+    el.muted = true;
+    el.volume = 0;
+
+    if (el.readyState >= 1 && (el.currentTime < SEGMENT_START || el.currentTime >= SEGMENT_END - 0.25)) {
+      el.currentTime = SEGMENT_START;
+    }
+
+    try {
+      // Call play() immediately in the click gesture so mobile browsers allow playback
+      const playPromise = el.play();
+      await Promise.all([playPromise, ensureMetadataLoaded(el)]);
+      if (!isPlaying) {
+        el.pause();
+        return;
+      }
+      await seekToSegmentStart(el);
+      if (!isPlaying) {
+        el.pause();
+        return;
+      }
+      el.muted = false;
+      fadeVolume(0, TARGET_VOLUME, 200);
+    } catch {
+      resetPlaybackState();
+    }
+  };
+
+  const stopTrack = () => {
+    if (!audio) return;
+    fadeVolume(audio.volume, 0, 150, () => {
+      if (audio && !isPlaying) {
+        audio.pause();
+      }
+    });
   };
 
   soundBtn.addEventListener('click', async () => {
     isPlaying = !isPlaying;
-    soundBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-    
+    syncButtonUI(isPlaying);
+
     if (isPlaying) {
-      soundBtn.classList.add('playing');
-      const hint = soundBtn.querySelector('.sound-hint');
-      if (hint) hint.textContent = 'mute';
-      await playSynthGroove();
+      await startTrack();
     } else {
-      soundBtn.classList.remove('playing');
-      const hint = soundBtn.querySelector('.sound-hint');
-      if (hint) hint.textContent = 'play';
-      stopSynthGroove();
+      stopTrack();
     }
   });
+
+  window.addEventListener('pagehide', resetPlaybackState);
 }
 
 function setupExperienceShelf() {
@@ -441,7 +485,6 @@ function setupExperienceShelf() {
   let scrollLeft;
   let isPaused = false;
   let scrollSpeed = 0.8; // px per tick (slow and smooth)
-  let scrollInterval = null;
 
   // 1. Drag Scroll Logic (Manual override)
   shelf.addEventListener('mousedown', (e) => {
@@ -490,19 +533,43 @@ function setupExperienceShelf() {
     isPaused = false;
   });
 
-  // 3. Auto Scroll Interval Loop (Smooth tick scrolling)
-  const startAutoScroll = () => {
-    scrollInterval = setInterval(() => {
-      if (isPaused) return;
-      shelf.scrollLeft += scrollSpeed;
-      // Loop back to start if reached the end
+  // 3. Auto Scroll Loop (only runs while visible on screen)
+  let isVisible = true;
+  let shelfRafId = 0;
+  let lastShelfTime = 0;
+
+  const stepShelf = (now) => {
+    if (!isVisible || document.hidden) {
+      shelfRafId = 0;
+      return;
+    }
+    if (!isPaused && lastShelfTime) {
+      const dt = Math.min(50, now - lastShelfTime);
+      shelf.scrollLeft += scrollSpeed * (dt / 16.67);
       if (shelf.scrollLeft >= shelf.scrollWidth - shelf.clientWidth - 1) {
         shelf.scrollLeft = 0;
       }
-    }, 20);
+    }
+    lastShelfTime = now;
+    shelfRafId = requestAnimationFrame(stepShelf);
   };
 
-  startAutoScroll();
+  const ensureShelfLoop = () => {
+    if (!shelfRafId && isVisible && !document.hidden) {
+      lastShelfTime = performance.now();
+      shelfRafId = requestAnimationFrame(stepShelf);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible) ensureShelfLoop();
+    }, { threshold: 0.05 });
+    observer.observe(shelf);
+  }
+  document.addEventListener('visibilitychange', ensureShelfLoop);
+  ensureShelfLoop();
 }
 
 function setupRotatableCube() {
@@ -511,19 +578,39 @@ function setupRotatableCube() {
   if (!container || !cube) return;
 
   let isDragging = false;
+  let isVisible = true;
+  let cubeRafId = 0;
   let previousMousePosition = { x: 0, y: 0 };
   let rotation = { x: -25, y: 35 }; // beautiful isometric rotation angle
 
-  // Tick update loop for slow drift when not dragged
   const update = () => {
+    if (!isVisible || document.hidden) {
+      cubeRafId = 0;
+      return;
+    }
     if (!isDragging) {
-      rotation.y += 0.20; // slow drift
+      rotation.y += 0.20;
       rotation.x += 0.08;
       cube.style.transform = `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`;
     }
-    requestAnimationFrame(update);
+    cubeRafId = requestAnimationFrame(update);
   };
-  update();
+
+  const ensureCubeLoop = () => {
+    if (!cubeRafId && isVisible && !document.hidden) {
+      cubeRafId = requestAnimationFrame(update);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible) ensureCubeLoop();
+    }, { threshold: 0.05 });
+    observer.observe(container);
+  }
+  document.addEventListener('visibilitychange', ensureCubeLoop);
+  ensureCubeLoop();
 
   const dragStart = (clientX, clientY) => {
     isDragging = true;

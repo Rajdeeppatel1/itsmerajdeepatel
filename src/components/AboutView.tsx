@@ -36,7 +36,7 @@ export const AboutView: React.FC = () => {
             </p>
             <p className="text-[11px] text-white/50 font-light leading-relaxed">
               Google Student Ambassador 2026 <br />
-              Miro Student Ambassador <br />
+              Miro Meetup Ambassador <br />
               B.Tech CSE (AI/ML) — Sem 4 @ TIT Bhopal
             </p>
           </div>
@@ -118,7 +118,7 @@ export const AboutView: React.FC = () => {
               As the founder of <strong className="text-white underline decoration-[#00f3ff] decoration-2">SYGNIFIX</strong>, I direct a custom software agency building high-performance web systems, visual collaborations, and AI-driven automation routines. My goal is to make advanced tech solutions accessible and automated for growth-minded clients.
             </p>
             <p>
-              I am also deeply involved in tech communities. As a selected <strong className="text-white">Google Student Ambassador (GSA 2026, GID: 2606)</strong> and <strong className="text-white">Miro Student Ambassador</strong>, I design, host, and facilitate tech meetups, visual collaboration jams, and AI developer workshops on my campus and in the greater Bhopal tech ecosystem.
+              I am also deeply involved in tech communities. As a selected <strong className="text-white">Google Student Ambassador (GSA 2026, GID: 2606)</strong> and <strong className="text-white">Miro Meetup Ambassador</strong>, I design, host, and facilitate tech meetups, visual collaboration jams, and AI developer workshops on my campus and in the greater Bhopal tech ecosystem.
             </p>
           </div>
         </section>

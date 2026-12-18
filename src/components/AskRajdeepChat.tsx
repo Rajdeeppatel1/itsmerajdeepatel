@@ -87,19 +87,29 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
       "cgpa", "grade", "gpa", "hackathon", "mlhacks", "intern", "hire", "job", 
       "work", "opportunity", "contact", "email", "mail", "reach", "github", 
       "linkedin", "social", "twitter", "x.com", "instagram", "youtube", "collaborate", 
-      "co-founder", "cofounder", "startup", "resume"
+      "co-founder", "cofounder", "startup", "resume", "gallery", "highlight", "photo", "speaking", "meetup", "event", "community"
     );
 
     if (!isPersonalContext) {
       return {
-        text: "I’m here to help you explore Rajdeep’s portfolio. You can ask me about his projects, skills, experience, hackathons, education, or how to collaborate with him."
+        text: "I’m here to help you explore Rajdeep’s portfolio. You can ask me about his projects, skills, experience, hackathons, community events, or how to collaborate with him."
+      };
+    }
+
+    // Gallery / Highlights / Speaking query
+    if (has("gallery", "highlight", "photo", "speaking", "meetup", "event", "community journey")) {
+      return {
+        text: `Rajdeep is actively engaged in the tech ecosystem as a speaker, hackathon builder, Google Student Ambassador, and Miro Meetup Ambassador.\n\nYou can explore his interactive Gallery section featuring photos and moments from public speaking, meetups, hackathons, and community jams!`,
+        actions: [
+          { label: "View Gallery Highlights", actionType: "nav", payload: "highlights" }
+        ]
       };
     }
 
     // 1. Who is Rajdeep / Tell me about Rajdeep
     if (has("who is", "about rajdeep", "tell me about", "who are you")) {
       return {
-        text: `Rajdeep Patel is a B.Tech student specializing in AI/ML (currently in Semester 4) at TIT Excellence Bhopal. He is the Founder of SYGNIFIX, a selected Google Student Ambassador 2026, and a Miro Student Ambassador.\n\nHe is passionate about building autonomous AI integrations, full-stack systems, and learning in public.`,
+        text: `Rajdeep Patel is a B.Tech student specializing in AI/ML (currently in Semester 4) at TIT Excellence Bhopal. He is the Founder of SYGNIFIX, a selected Google Student Ambassador 2026, and a Miro Meetup Ambassador.\n\nHe is passionate about building autonomous AI integrations, full-stack systems, and learning in public.`,
         actions: [
           { label: "View About Details", actionType: "nav", payload: "about" }
         ]
@@ -117,7 +127,7 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
     if (has("education", "study", "college", "university", "school", "tit")) {
       const edu = portfolioData.education;
       return {
-        text: `Rajdeep is pursuing his ${edu.degree} in ${edu.specialization} at ${edu.institution} in Bhopal. He is currently in ${edu.semester}.\n\nHe is also active as a Google Student Ambassador and Miro Student Ambassador on campus.`
+        text: `Rajdeep is pursuing his ${edu.degree} in ${edu.specialization} at ${edu.institution} in Bhopal. He is currently in ${edu.semester}.\n\nHe is also active as a Google Student Ambassador and Miro Meetup Ambassador on campus.`
       };
     }
 
@@ -224,7 +234,7 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
     // 13. Why should I hire / contributions
     if (has("why should i hire", "hire him", "why hire", "contribute")) {
       return {
-        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
+        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Meetup Ambassador.`,
         actions: [
           { label: "Contact Details", actionType: "nav", payload: "contact" }
         ]
@@ -279,7 +289,7 @@ export const AskRajdeepChat: React.FC<AskRajdeepChatProps> = ({ currentView, onV
 
 • **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.
 • **Technical Skills**: Java (DSA), Python, Express.js, React.js, Google Cloud, APIs.
-• **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026, Miro Student Ambassador.
+• **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026, Miro Meetup Ambassador.
 • **Certifications**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Red Hat Linux Fundamentals.
 • **Key Projects**: OmniBiz AI (built in 7 hours), SentiCheck Sentiment Analyzer.`;
           actionsList = [

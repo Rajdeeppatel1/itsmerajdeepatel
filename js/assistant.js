@@ -3,15 +3,41 @@ const portfolioData = {
   personal: {
     name: "Rajdeep Patel",
     title: "Founder: SYGNIFIX",
+    tagline: "I build cool products. I'm a developer, community builder and curious mind exploring technology, AI and everything in between.",
     roles: [
       "Founder of SYGNIFIX",
       "Google Student Ambassador 2026",
-      "Miro Student Ambassador"
+      "Google Cloud Arcade Facilitator",
+      "Miro Meetup Ambassador"
     ],
     bio: [
-      "I am a B.Tech student specializing in Artificial Intelligence and Machine Learning (AI/ML) at Technocrats Institute of Technology (TIT Excellence) in Bhopal, currently in Semester 4.",
-      "As the founder of SYGNIFIX, I direct a custom software agency building high-performance web systems, visual collaborations, and AI-driven automation routines.",
-      "I am deeply involved in tech communities. As a selected Google Student Ambassador (GSA 2026, GID: 2606) and Miro Student Ambassador, I design, host, and facilitate tech meetups, visual collaboration jams, and AI developer workshops."
+      "I am a B.Tech CSE student specializing in Artificial Intelligence and Machine Learning (AI/ML) at Technocrats Institute of Technology (TIT Excellence) in Bhopal (2024–2028, expected May 2028).",
+      "As Founder & Lead Developer of SYGNIFIX, I build custom websites, modular full-stack applications, and AI automation workflows.",
+      "I believe strongly in Learning in Public — as a Google Student Ambassador 2026 (GID: 2606), Google Cloud Arcade Facilitator, and Miro Meetup Ambassador, I love hosting and attending tech events, networking with new people, and exploring new AI technology."
+    ],
+    communityEvents: [
+      {
+        name: "Miro Community Meetup #01",
+        venue: "La Pino'z, Bhopal",
+        role: "Host & Community Builder",
+        summary: "Introduced students to Miro, explained basic features, and demonstrated how collaborative whiteboards support brainstorming, planning, teamwork, and productivity."
+      },
+      {
+        name: "Miro Community Meetup #02",
+        venue: "Burger King, Bhopal",
+        role: "Host & Community Builder",
+        stats: "60+ registrations, 40+ attendees, 30+ new Miro accounts created",
+        summary: "Hands-on session where participants created Miro accounts, explored student offers/benefits, and practiced visual collaboration for academic projects."
+      }
+    ],
+    certifications: [
+      "Oracle AI Foundations Associate",
+      "OCI Generative AI Professional",
+      "Oracle Agentic AI Foundations",
+      "Red Hat Linux Fundamentals (RH104)",
+      "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
+      "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "Google Cloud Arcade Novice"
     ],
     location: "Bhopal, MP, India 🇮🇳",
     email: "patelrajdeep537@gmail.com",
@@ -35,24 +61,33 @@ const portfolioData = {
   projects: [
     {
       num: "01",
-      title: "OmniBiz AI Enterprise",
-      role: "Lead Full-stack Developer",
-      desc: "Premium AI-powered business dashboard for small retail (kirana) stores built in ~7 hours for MLHacks individual hackathon. Includes 6 AI modules, utilizing Express.js, Claude API, and Hinglish prompts, powered by Google APIs.",
-      stack: ["EXPRESS.JS", "CLAUDE API", "GOOGLE APIS", "NODE.JS", "HINGLISH PROMPTING"],
-      url: "https://github.com/Rajdeeppatel1",
+      title: "SkillNav — Inclusive Career Navigator",
+      role: "Full-Stack & AI Architect",
+      desc: "Skills-first, bias-aware career matching and workforce equity platform built with React, FastAPI, and Gemini AI, featuring counterfactual fairness audits and WCAG 2.1 AA accessibility.",
+      stack: ["REACT", "FASTAPI", "GEMINI AI", "WCAG 2.1 AA"],
+      url: "https://workforce-inclusive-platform-sap-ha.vercel.app/onboarding",
       status: "LIVE"
     },
     {
       num: "02",
-      title: "SYGNIFIX Solutions Platform",
+      title: "SYGNIFIX Technologies",
       role: "Founder & Lead Architect",
-      desc: "Autonomous SaaS architectures providing custom client telemetry, automated growth loops, outbound sales orchestration, and custom LLM agent systems serving as virtual employees.",
-      stack: ["REACT", "NEXT.JS", "EXPRESS", "CLAUDE API", "API INTEGRATIONS"],
-      url: "https://sygnifix.vercel.app",
+      desc: "Custom Websites, AI & Software Automation studio delivering fast, high-converting web systems, intelligent workflow automation, and custom software solutions.",
+      stack: ["REACT", "TYPESCRIPT", "VITE", "GSAP", "AI AUTOMATION"],
+      url: "https://www.sygnifix.xyz/",
       status: "LIVE"
     },
     {
       num: "03",
+      title: "Amplify Music",
+      role: "Frontend Developer",
+      desc: "Interactive HTML5 music streaming player featuring a looping audio-visualizer video stage, curated track playback controls, and music search.",
+      stack: ["HTML5", "CSS3", "WEB AUDIO"],
+      url: "https://amplify-music-sooty.vercel.app/",
+      status: "LIVE"
+    },
+    {
+      num: "04",
       title: "SentiCheck Sentiment Analyzer",
       role: "AI/ML Engineer",
       desc: "A sentiment analysis tool designed with a dark developer UI, leveraging Hugging Face APIs to classify textual datasets with high accuracy.",
@@ -60,18 +95,10 @@ const portfolioData = {
       status: "PRODUCTION"
     },
     {
-      num: "04",
-      title: "Meridian Estates Page",
-      role: "Frontend UI/UX Developer",
-      desc: "A premium, high-converting real estate landing page featuring custom layouts, sleek animations, and responsive components built for luxury markets.",
-      stack: ["HTML", "VANILLA CSS", "JAVASCRIPT", "AESTHETIC CSS", "RESPONSIVE"],
-      status: "LIVE"
-    },
-    {
       num: "05",
       title: "Personal AI Portfolio Hub",
       role: "Core Developer",
-      desc: "Live interactive portfolio website tracking professional milestones, Google/Miro student ambassador updates, and software architectures.",
+      desc: "Live interactive portfolio website tracking professional milestones, Google Student & Miro Meetup Ambassador updates, and software architectures.",
       stack: ["HTML", "CSS", "JAVASCRIPT", "THREE.JS", "VITE.JS"],
       url: "https://rajdeeppatel1.github.io/.aiportfolio/",
       status: "LIVE"
@@ -80,10 +107,28 @@ const portfolioData = {
       num: "06",
       title: "Rajdeep Tech Education",
       role: "Tech Educator & Organizer",
-      desc: "Learning and resource tracker supporting student developers with tutorials on cloud computing certifications, Linux administration, and ambassador programs.",
-      stack: ["HTML", "VANILLA CSS", "STATIC ROUTING", "GIT", "COMMUNITY LECTURES"],
-      url: "https://rajdeeppatel1.github.io/Rajdeep-Tech-Education/",
-      status: "COMMUNITY"
+      desc: "Empowering Future Engineers with AI & Coding Skills — an educational institute portal covering Courses, Faculty, and Contact pages with hands-on HTML/CSS/Java projects, AI/ML & Cloud curriculum, and placement prep.",
+      stack: ["HTML5", "MULTI-PAGE", "AI & CODING", "CLOUD", "PLACEMENT PREP"],
+      url: "https://rajdeep-tech-education.vercel.app/",
+      status: "LIVE"
+    },
+    {
+      num: "07",
+      title: "workob.in",
+      role: "AI & Full-Stack Builder",
+      desc: "Apni kahani batao. Apna agla mauka pao. Voice-first AI career & employment platform turning Hindi, Hinglish & English voice stories into job-ready profiles, formal matches, and Local Kaam opportunities.",
+      stack: ["REACT", "TYPESCRIPT", "THREE.JS", "TAILWIND CSS", "VOICE AI"],
+      url: "https://workob-in-claude-hackathon-15-sept.vercel.app/",
+      status: "LIVE"
+    },
+    {
+      num: "08",
+      title: "AnnaSetu — Smart Food Waste Management",
+      role: "Frontend & Product Developer",
+      desc: "Smart surplus food rescue and redistribution portal connecting food donors with verified NGOs and volunteers in Bhopal for real-time donation tracking and faster zero-waste pickups.",
+      stack: ["REACT", "VITE", "FOOD RESCUE", "NGO COORDINATION"],
+      url: "https://annasetu-pi.vercel.app/",
+      status: "LIVE"
     }
   ],
   socialLinks: {
@@ -174,17 +219,138 @@ document.addEventListener("DOMContentLoaded", () => {
   chatLabel.addEventListener("click", () => togglePanel(true));
   chatClose.addEventListener("click", () => togglePanel(false));
 
+  const CHAT_PROXY_ENDPOINT = "/api/chat";
+  const MAX_USER_MESSAGE_LENGTH = 500;
+  const MIN_SEND_INTERVAL_MS = 600;
+
+  const conversationHistory = [];
+  let isSending = false;
+  let lastSendAt = 0;
   let lastTopic = "";
 
-  const formatMessageText = (text) => {
-    let formatted = text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-    formatted = formatted.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-    formatted = formatted.replace(/^• (.*?)$/gm, "<div style='margin-left: 8px; margin-top: 4px; display: list-item; list-style-type: disc;'>$1</div>");
-    formatted = formatted.replace(/\n/g, "<br>");
-    return formatted;
+  const isSafeHttpUrl = (rawUrl) => {
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  };
+
+  const appendInlineFormatted = (container, line) => {
+    const boldRegex = /\*\*(.*?)\*\*/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = boldRegex.exec(line)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(line.slice(lastIndex, match.index)));
+      }
+      const strong = document.createElement("strong");
+      strong.textContent = match[1];
+      container.appendChild(strong);
+      lastIndex = boldRegex.lastIndex;
+    }
+    if (lastIndex < line.length) {
+      container.appendChild(document.createTextNode(line.slice(lastIndex)));
+    }
+  };
+
+  const createFormattedFragment = (text) => {
+    const fragment = document.createDocumentFragment();
+    const lines = String(text).split(/\r?\n/);
+
+    lines.forEach((line, idx) => {
+      const headingMatch = line.match(/^###\s+(.*)$/);
+      const bulletMatch = line.match(/^(?:•|-|\*)\s+(.*)$/);
+
+      if (headingMatch) {
+        const strong = document.createElement("strong");
+        strong.textContent = headingMatch[1];
+        fragment.appendChild(strong);
+      } else if (bulletMatch) {
+        const bulletDiv = document.createElement("div");
+        bulletDiv.style.marginLeft = "8px";
+        bulletDiv.style.marginTop = "4px";
+        bulletDiv.style.display = "list-item";
+        bulletDiv.style.listStyleType = "disc";
+        appendInlineFormatted(bulletDiv, bulletMatch[1]);
+        fragment.appendChild(bulletDiv);
+      } else {
+        appendInlineFormatted(fragment, line);
+      }
+
+      if (idx < lines.length - 1 && !bulletMatch) {
+        fragment.appendChild(document.createElement("br"));
+      }
+    });
+
+    return fragment;
+  };
+
+  const inferActions = (query, replyText = "") => {
+    const combined = `${query} ${replyText}`.toLowerCase();
+    const actions = [];
+    if (/(project|sygnifix|senticheck|skillnav|amplify|workob|annasetu|tech education)/.test(combined)) {
+      actions.push({ label: "View Projects", actionType: "nav", payload: "#projects" });
+    }
+    if (/(meetup|miro|gallery|event|highlight|la pino|burger king|speaking)/.test(combined)) {
+      actions.push({ label: "Explore Gallery", actionType: "nav", payload: "#highlights" });
+    }
+    if (/(cert|az-900|azure|dp-600|oracle|red hat|rh104)/.test(combined)) {
+      actions.push({ label: "View Certifications", actionType: "nav", payload: "#certifications" });
+    }
+    if (/(arcade|facilitator|ambassador|experience|role)/.test(combined)) {
+      actions.push({ label: "View Experience", actionType: "nav", payload: "#experience" });
+    }
+    if (/(skill|tech|java|python|c\+\+|cloud|oracle|red hat|certificate)/.test(combined)) {
+      actions.push({ label: "View Skills", actionType: "nav", payload: "#skills" });
+    }
+    if (/(contact|email|hire|intern|collaborat|startup|reach)/.test(combined)) {
+      actions.push({ label: "Contact Rajdeep", actionType: "nav", payload: "#contact" });
+    }
+    if (/github/.test(combined)) {
+      actions.push({ label: "GitHub", actionType: "link", payload: portfolioData.socialLinks.github });
+    }
+    if (/linkedin/.test(combined)) {
+      actions.push({ label: "LinkedIn", actionType: "link", payload: portfolioData.socialLinks.linkedin });
+    }
+    return actions.slice(0, 3);
+  };
+
+  const askGemini = async (userText) => {
+    const nextHistory = [
+      ...conversationHistory.slice(-10),
+      { role: "user", parts: [{ text: userText }] }
+    ];
+
+    const res = await fetch(CHAT_PROXY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: nextHistory })
+    });
+
+    if (!res.ok) {
+      throw new Error(`Chat proxy ${res.status}`);
+    }
+
+    const data = await res.json();
+    const reply = typeof data?.reply === "string" ? data.reply.trim() : "";
+    if (!reply) {
+      throw new Error("Empty Gemini response");
+    }
+
+    conversationHistory.push(
+      { role: "user", parts: [{ text: userText }] },
+      { role: "model", parts: [{ text: reply }] }
+    );
+    if (conversationHistory.length > 16) {
+      conversationHistory.splice(0, conversationHistory.length - 16);
+    }
+
+    return {
+      text: reply,
+      actions: inferActions(userText, reply)
+    };
   };
 
   // --- NLP Matcher ---
@@ -194,78 +360,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (cleaned === "hi" || cleaned === "hello" || cleaned === "hey" || cleaned === "sup" || cleaned === "yo" || cleaned === "namaste") {
       return {
-        text: "Hello! I am Rajdeep's portfolio assistant. 🤖\n\nHow can I help you today? You can ask me about my projects, skills, education, experience, or how we can collaborate!"
+        text: "Hey there! 👋 I'm Rajdeep's AI assistant. I can tell you all about:\n\n• **Who Rajdeep is** (B.Tech AI/ML, Founder @ SYGNIFIX, Tech Community Builder)\n• **Live Projects** (SkillNav, workob.in, AnnaSetu, SYGNIFIX & more)\n• **Roles & Events** (GSA 2026, Google Cloud Arcade Facilitator, Miro Meetups)\n• **Certifications, Hackathons & Contact**\n\nWhat would you like to know first, or do you need anything specific?"
       };
     }
     if (has("how are you", "how's it going", "how is it going")) {
       return {
-        text: "I'm doing great, thank you for asking! Ready to help you explore Rajdeep's work and qualifications. What would you like to know?"
+        text: "I'm doing great, thanks for asking! Happy to share anything about Rajdeep's background, projects, meetups, or collaborations. What can I help you with today?"
       };
     }
     if (has("thank you", "thanks", "tanks", "ty")) {
       return {
-        text: "You're very welcome! Let me know if you have any other questions about Rajdeep's portfolio."
+        text: "You're very welcome! 😊 Let me know if you need anything else — project links, hackathon highlights, certifications, or Rajdeep's contact details!"
       };
     }
     if (has("bye", "goodbye", "see ya", "exit")) {
       return {
-        text: "Goodbye! Thanks for visiting. Have an amazing day! 👋"
+        text: "Goodbye! Thanks for stopping by Rajdeep's portfolio. Reach out anytime if you need anything else! 👋"
       };
     }
     if (cleaned === "help" || has("what can you do", "instructions", "features")) {
       return {
-        text: "I am an interactive AI assistant that knows everything about Rajdeep Patel. You can ask me:\n\n• **Skills**: 'What languages do you know?'\n• **Projects**: 'Tell me about OmniBiz or Sygnifix'\n• **Experience**: 'What is your background?'\n• **Education**: 'Where do you study?'\n• **Contact**: 'How can I reach you?'"
+        text: "I know Rajdeep Patel's full story, projects, and community work! Try asking:\n\n• **About**: 'Tell me about Rajdeep'\n• **Projects**: 'What has he built?' (SkillNav, workob.in, AnnaSetu, SYGNIFIX)\n• **Community**: 'Tell me about his meetups or speaking'\n• **Certifications**: 'What certifications does he hold?'\n• **Hiring / Collab**: 'Is he open to internships or collaborations?'\n\nLet me know what you'd like to explore next!"
       };
     }
 
     const isPersonalContext = has(
-      "rajdeep", "patel", "skill", "tech", "lang", "know", "code", "java", "c++", 
-      "python", "javascript", "js", "html", "css", "framework", "ai", "ml", 
-      "generative", "prompt", "llm", "agent", "project", "build", "create", 
-      "portfolio", "sygnifix", "omnibiz", "senticheck", "meridian", "education", 
-      "gsa", "google student", "miro", "ambassador", "tit", "bhopal", "sem", 
-      "cgpa", "grade", "gpa", "hackathon", "mlhacks", "intern", "hire", "job", 
-      "work", "opportunity", "contact", "email", "mail", "reach", "github", 
-      "linkedin", "social", "twitter", "x.com", "instagram", "youtube", "collaborate", 
-      "co-founder", "cofounder", "startup", "resume"
+      "rajdeep", "patel", "skill", "tech", "lang", "know", "code", "java", "c++",
+      "python", "javascript", "js", "html", "css", "framework", "ai", "ml",
+      "generative", "prompt", "llm", "agent", "project", "build", "create",
+      "portfolio", "sygnifix", "skillnav", "workob", "annasetu", "amplify", "senticheck",
+      "education", "gsa", "google student", "arcade", "facilitator", "miro", "ambassador",
+      "meetup", "event", "speaking", "speaker", "tit", "bhopal", "sem",
+      "cgpa", "grade", "gpa", "hackathon", "sap", "symbiosis", "sih", "mlhacks",
+      "cert", "certificate", "azure", "az-900", "dp-600", "oracle", "red hat",
+      "intern", "hire", "job", "work", "opportunity", "contact", "email", "mail",
+      "reach", "github", "linkedin", "twitter", "x.com", "instagram", "youtube",
+      "collaborate", "co-founder", "cofounder", "startup", "resume", "about", "who"
     );
 
     if (!isPersonalContext) {
       if (lastTopic === "skills" && has("more", "detail", "other")) {
         lastTopic = "projects";
         return {
-          text: "Besides those core skills, Rajdeep has built real-world projects applying them, such as OmniBiz AI (built in 7 hours) and the Sygnifix platform. Would you like to hear about his projects?",
+          text: "Besides those skills, Rajdeep applies them in live products like **SkillNav**, **workob.in**, **AnnaSetu**, and **SYGNIFIX**. Want me to walk through one of these projects or show you the Projects section?",
           actions: [{ label: "View Projects", actionType: "nav", payload: "#projects" }]
         };
       }
       if (lastTopic === "projects" && has("more", "other", "next")) {
         return {
-          text: "You can find all of Rajdeep's repositories directly on GitHub! Type 'github' or click below to check them out.",
+          text: "You can check out all of Rajdeep's code and open builds on GitHub! Need anything else — like certifications, meetups, or contact info?",
           actions: [{ label: "Go to GitHub", actionType: "link", payload: portfolioData.socialLinks.github }]
         };
       }
       return {
-        text: "I’m here to help you explore Rajdeep’s portfolio. You can ask me about his projects, skills, experience, hackathons, education, or how to collaborate with him."
+        text: "I'm here to help you learn more about Rajdeep Patel! Ask me about his **bio & background**, **live projects**, **roles & meetups**, **hackathons**, **certifications**, or **how to connect** — let me know what you need!"
       };
     }
 
-    if (has("who is", "about rajdeep", "tell me about", "who are you")) {
+    if (has("who is", "about rajdeep", "tell me about", "who are you", "introduce", "background")) {
       lastTopic = "about";
       return {
-        text: `Rajdeep Patel is a B.Tech student specializing in AI/ML (currently in Semester 4) at TIT Excellence Bhopal. He is the Founder of SYGNIFIX, a selected Google Student Ambassador 2026, and a Miro Student Ambassador.\n\nHe is passionate about building autonomous AI integrations, full-stack systems, and learning in public.`,
+        text: `**Rajdeep Patel** is a developer, AI/ML builder, and active tech community leader from Bhopal, India:\n\n• **Education**: B.Tech in CSE (AI/ML) at TIT Excellence, Bhopal (2024–2028, currently Semester 4)\n• **Founder @ SYGNIFIX**: Directing custom websites, full-stack products, and AI automation workflows\n• **Community Leadership**: Google Student Ambassador 2026, Google Cloud Arcade Facilitator, and Miro Meetup Ambassador\n• **Hackathons**: SAP HackFest 2026 Finalist (Symbiosis College, Pune) & SIH 2025 National Level Finalist\n• **Personality**: Loves hosting & attending tech events, networking with new people, and Learning in Public\n\nWould you like to hear about his live projects, community meetups, certifications, or hiring availability?`,
         actions: [{ label: "View About Details", actionType: "nav", payload: "#about" }]
       };
     }
 
     if (has("cgpa", "grade", "marks", "gpa", "percentage")) {
       lastTopic = "education";
-      return { text: "I don't have that information in Rajdeep's portfolio yet." };
+      return { text: "CGPA and grades aren't listed on the portfolio yet, though I can share Rajdeep's degree timeline, projects, or certifications if you'd like!" };
     }
 
     if (has("education", "study", "college", "university", "school", "tit")) {
       lastTopic = "education";
       return {
-        text: `Rajdeep is pursuing his B.Tech in CSE (Artificial Intelligence and Machine Learning) at TIT Excellence in Bhopal (Semester 4).\n\nHe is also active as a Google Student Ambassador and Miro Student Ambassador.`
+        text: `Rajdeep is pursuing his **B.Tech in CSE (AI/ML Specialization)** at **Technocrats Institute of Technology (TIT Excellence)**, Bhopal (2024–2028, expected graduation May 2028; currently Semester 4).\n\nAlongside academics, he leads **SYGNIFIX**, serves as a **Google Student Ambassador 2026**, **Google Cloud Arcade Facilitator**, and **Miro Meetup Ambassador**. Let me know if you'd like to explore his certifications or projects next!`
+      };
+    }
+
+    if (has("cert", "az-900", "azure", "dp-600", "oracle", "red hat", "rh104")) {
+      lastTopic = "certifications";
+      return {
+        text: `Rajdeep holds **7 verified certifications** across Cloud, AI, and Linux:\n\n${portfolioData.personal.certifications.map(c => `• **${c}**`).join("\n")}\n\nLet me know if you'd like to jump to his Certifications section or explore how he applies these skills in projects!`,
+        actions: [{ label: "View Certifications", actionType: "nav", payload: "#certifications" }]
+      };
+    }
+
+    if (has("meetup", "miro", "la pino", "burger king", "speaking", "speaker", "event", "community", "arcade", "facilitator")) {
+      lastTopic = "community";
+      return {
+        text: `Rajdeep loves hosting and speaking at tech & builder events:\n\n• **Miro Community Meetup #01** (La Pino'z, Bhopal): Introduced students to visual collaboration & Miro whiteboards.\n• **Miro Community Meetup #02** (Burger King, Bhopal): 60+ registrations, 40+ attendees, 30+ new Miro accounts created.\n• **Google Student Ambassador 2026 & Cloud Arcade Facilitator**: Mentoring peers across GCP labs, AI tools & campus workshops.\n• **Speaking**: Delivered stage talks & Builder Hub community sessions in Bhopal.\n\nWant to view the event photos in the Gallery or ask anything else?`,
+        actions: [{ label: "Explore Gallery", actionType: "nav", payload: "#highlights" }]
       };
     }
 
@@ -296,10 +480,10 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    if (has("ai projects", "ml projects", "omnibiz", "senticheck", "sentiment")) {
+    if (has("ai projects", "ml projects", "skillnav", "workob", "senticheck", "sentiment")) {
       lastTopic = "projects";
       return {
-        text: `Rajdeep has built several AI/ML projects:\n\n1. **OmniBiz AI Enterprise**: An AI-powered retail business dashboard utilizing Express.js, Claude API, and Google APIs.\n2. **SentiCheck Sentiment Analyzer**: A text classification utility leveraging Hugging Face APIs.\n3. **SYGNIFIX Agentic Systems**: Custom LLM agents performing specialized autonomous work.`,
+        text: `Rajdeep has built several AI/ML projects:\n\n1. **SkillNav — Inclusive Career Navigator**: Skills-first, bias-aware career matching platform built with React, FastAPI & Gemini AI.\n2. **workob.in**: Voice-first AI career & employment platform turning Hindi, Hinglish & English voice stories into job profiles.\n3. **SentiCheck Sentiment Analyzer**: A text classification utility leveraging Hugging Face APIs.\n4. **SYGNIFIX Agentic Systems**: Custom LLM workflows and AI automation.`,
         actions: [{ label: "Show Projects Section", actionType: "nav", payload: "#projects" }]
       };
     }
@@ -307,14 +491,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (has("project", "built", "created", "works", "portfolio site")) {
       lastTopic = "projects";
       return {
-        text: `Rajdeep has developed multiple projects under the SYGNIFIX banner and individual hackathons, including:\n\n• **OmniBiz AI Enterprise** (MLHacks)\n• **SYGNIFIX Solutions Platform** (Agency SaaS)\n• **SentiCheck Sentiment Analyzer** (AI/ML)\n• **Meridian Estates Page** (Frontend UI/UX)\n\nHe focuses on high-performance web systems and generative AI orchestration.`,
+        text: `Rajdeep has built several live projects across AI, full-stack web, and community platforms, including:\n\n• **SkillNav — Inclusive Career Navigator** (React, FastAPI, Gemini AI)\n• **SYGNIFIX Technologies** (Web, AI & Software Automation)\n• **workob.in** (Voice-first AI Career Platform)\n• **AnnaSetu** (Smart Food Waste Management)\n• **Rajdeep Tech Education** & **Amplify Music**`,
         actions: [{ label: "Go to Projects Section", actionType: "nav", payload: "#projects" }]
       };
     }
 
-    if (has("hackathon", "mlhacks")) {
+    if (has("hackathon", "mlhacks", "sap", "symbiosis", "pune", "sih")) {
       lastTopic = "projects";
-      return { text: `Rajdeep participated in **MLHacks** (an individual hackathon) where he engineered **OmniBiz AI Enterprise**—a retail dashboard with 6 AI modules—in just ~7 hours, leveraging Express.js, Claude API, and Google APIs.` };
+      return { text: `Rajdeep's hackathon highlights include:\n\n• **SAP HackFest 2026**: Finalist at Symbiosis College, Pune\n• **Smart India Hackathon 2025**: National Level Finalist\n• **MLHacks**: Built **OmniBiz AI Enterprise** (6 AI modules) in ~7 hours using Express.js, Claude API, and Google APIs.` };
     }
 
     if (has("contact", "email", "reach", "message", "linkedin", "github", "twitter", "social", "instagram", "youtube")) {
@@ -353,13 +537,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (has("why should i hire", "hire him", "why hire", "contribute")) {
       lastTopic = "career";
       return {
-        text: `Why hire Rajdeep Patel?\n\n• **Strong DSA Skills**: Solid foundation in Java and C++ data structures and algorithms.\n• **AI Tool Skills**: Deep knowledge in Generative AI, LLM Prompt Engineering, Agentic AI, and APIs (Claude, Gemini, Hugging Face).\n• **Web Development Skills**: Proficient in building high-performance web systems (React, Express, Node, Next.js).\n• **Proven Builder**: Founded his own software agency, SYGNIFIX, and built OmniBiz AI in only 7 hours for a hackathon.\n• **Certified Expertise**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux.\n• **Community Leader**: Google Student Ambassador 2026 & Miro Student Ambassador.`,
+        text: `Why work with or hire Rajdeep Patel?\n\n• **Strong Problem-Solving**: Solid Java (DSA), C++, and Python fundamentals.\n• **Applied AI Engineering**: Builds real-world LLM & Agentic products (**SkillNav**, **workob.in**) with Gemini, Claude & Hugging Face APIs.\n• **Full-Stack Delivery**: Ships fast, production web systems in React, TypeScript, Express, Node.js, and FastAPI.\n• **Founder Mindset**: Runs **SYGNIFIX Technologies** for custom web & AI automation clients.\n• **Certified Cloud & AI**: Microsoft DP-600 & AZ-900, OCI Generative AI Professional, Oracle AI & Agentic AI, Red Hat RH104.\n• **Community Leader**: Google Student Ambassador 2026, Google Cloud Arcade Facilitator, Miro Meetup Ambassador & SAP HackFest 2026 Finalist.\n\nNeed a quick resume-style summary or want to reach out to him directly?`,
         actions: [{ label: "Contact Details", actionType: "nav", payload: "#contact" }]
       };
     }
 
     return {
-      text: "I don't have that specific information in Rajdeep's portfolio yet, but you can explore his projects, capabilities, or send him a message directly."
+      text: "I don't have that specific detail in Rajdeep's portfolio yet, but I can share more about his projects, certifications, community meetups, or how to contact him. Anything else you need?"
     };
   };
 
@@ -378,9 +562,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const bubble = document.createElement("div");
     bubble.className = "ai-chat-bubble";
     if (sender === "assistant") {
-      bubble.innerHTML = formatMessageText(text);
+      bubble.appendChild(createFormattedFragment(text));
     } else {
-      bubble.innerText = text;
+      bubble.textContent = text;
     }
     content.appendChild(bubble);
 
@@ -391,7 +575,7 @@ document.addEventListener("DOMContentLoaded", () => {
       actions.forEach(act => {
         const btn = document.createElement("button");
         btn.className = "ai-chat-action-btn";
-        btn.innerText = act.label;
+        btn.textContent = act.label;
         
         const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         arrow.setAttribute("viewBox", "0 0 24 24");
@@ -416,9 +600,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         btn.addEventListener("click", () => {
           playClick();
-          if (act.actionType === 'link') {
-            window.open(act.payload, '_blank');
-          } else if (act.actionType === 'nav') {
+          if (act.actionType === 'link' && isSafeHttpUrl(act.payload)) {
+            window.open(act.payload, '_blank', 'noopener,noreferrer');
+          } else if (act.actionType === 'nav' && /^#[a-zA-Z0-9_-]+$/.test(act.payload)) {
             const target = document.querySelector(act.payload);
             if (target) {
               target.scrollIntoView({ behavior: 'smooth' });
@@ -440,37 +624,62 @@ document.addEventListener("DOMContentLoaded", () => {
   const showTypingIndicator = () => {
     const row = document.createElement("div");
     row.className = "ai-chat-msg-row assistant typing-row";
-    row.innerHTML = `
-      <div class="ai-chat-avatar">🤖</div>
-      <div class="ai-chat-msg-content">
-        <div class="ai-chat-bubble" style="padding: 10px;">
-          <div class="ai-chat-typing">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </div>
-    `;
+
+    const avatar = document.createElement("div");
+    avatar.className = "ai-chat-avatar";
+    avatar.textContent = "🤖";
+
+    const content = document.createElement("div");
+    content.className = "ai-chat-msg-content";
+
+    const bubble = document.createElement("div");
+    bubble.className = "ai-chat-bubble";
+    bubble.style.padding = "10px";
+
+    const typing = document.createElement("div");
+    typing.className = "ai-chat-typing";
+    typing.append(
+      document.createElement("span"),
+      document.createElement("span"),
+      document.createElement("span")
+    );
+
+    bubble.appendChild(typing);
+    content.appendChild(bubble);
+    row.append(avatar, content);
     chatFeed.appendChild(row);
     chatFeed.scrollTop = chatFeed.scrollHeight;
     return row;
   };
 
-  const processUserMessage = (text) => {
-    if (!text.trim()) return;
+  const processUserMessage = async (text) => {
+    const trimmed = String(text || "").trim().slice(0, MAX_USER_MESSAGE_LENGTH);
+    const now = Date.now();
+    if (!trimmed || isSending || now - lastSendAt < MIN_SEND_INTERVAL_MS) return;
+    lastSendAt = now;
+    isSending = true;
     playClick();
-    appendMessage("user", text);
+    appendMessage("user", trimmed);
     chatInput.value = "";
+    chatInput.disabled = true;
 
     const typingIndicator = showTypingIndicator();
 
-    setTimeout(() => {
+    try {
+      const response = await askGemini(trimmed);
       typingIndicator.remove();
-      const response = matchResponse(text);
       appendMessage("assistant", response.text, response.actions);
       playSuccess();
-    }, 700);
+    } catch {
+      typingIndicator.remove();
+      const fallback = matchResponse(trimmed);
+      appendMessage("assistant", fallback.text, fallback.actions);
+      playSuccess();
+    } finally {
+      chatInput.disabled = false;
+      chatInput.focus();
+      isSending = false;
+    }
   };
 
   // --- Suggestions click ---
@@ -495,16 +704,16 @@ document.addEventListener("DOMContentLoaded", () => {
         let actions = [];
 
         if (opt === "Internship") {
-          text = `### 💼 Internship Brief for Rajdeep Patel\n\n• **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.\n• **Technical Skills**: Java (DSA), Python, Express.js, React.js, Google Cloud, APIs.\n• **Experience**: Founder of SYGNIFIX solutions, Google Student Ambassador 2026.\n• **Certifications**: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), OCI Generative AI Professional.\n• **Projects**: OmniBiz AI (built in 7 hours).`;
+          text = `### 💼 Internship Brief for Rajdeep Patel\n\n• **Main Focus**: Seeking AI/ML Engineering or Full-Stack Web Development internships.\n• **Technical Skills**: Java (DSA), Python, React.js, TypeScript, Express.js, FastAPI, Google Cloud & Azure.\n• **Experience**: Founder of SYGNIFIX, Google Student Ambassador 2026, Google Cloud Arcade Facilitator.\n• **Certifications**: Microsoft DP-600 & AZ-900, OCI Generative AI Professional, Oracle AI & Red Hat RH104.\n• **Flagship Builds**: SkillNav, workob.in, and AnnaSetu.\n\nWould you like his contact links or a closer look at any project?`;
           actions = [{ label: "Get In Touch", actionType: "nav", payload: "#contact" }];
         } else if (opt === "Collaboration") {
-          text = `### 🤝 Collaboration Brief\n\n• **Focus**: Highly interested in working on open-source products, advanced developer toolings, or custom agency setups.\n• **Core Interests**: LLM Agentic pipelines, Miro workshop formats, and cloud systems automation.\n• **Experience**: Led community workshops as GSA 2026.`;
+          text = `### 🤝 Collaboration Brief\n\n• **Focus**: Open-source products, AI/ML tools, full-stack web apps, and community tech events.\n• **Core Interests**: LLM Agentic workflows, inclusive AI systems, Miro workshops & cloud automation.\n• **Experience**: Hosted Miro Community Meetups #01 & #02 in Bhopal and serves as GSA 2026 & Cloud Arcade Facilitator.\n\nLet me know what kind of collaboration you have in mind!`;
           actions = [{ label: "Collaborate", actionType: "nav", payload: "#contact" }];
         } else if (opt === "Startup") {
-          text = `### 🚀 Startup / Cofounder Brief\n\n• **Focus**: Rapid product building, automated outreach, outbound pipelines, and full-stack systems.\n• **Highlights**: Foundational experience founding SYGNIFIX agency, deep knowledge in Agentic AI and prompt flows.`;
+          text = `### 🚀 Startup / Cofounder Brief\n\n• **Focus**: Rapid product building, AI workflow automation, and full-stack web delivery.\n• **Highlights**: Founded SYGNIFIX Technologies, built SkillNav & workob.in, and reached SAP HackFest 2026 Finals.\n\nWant to discuss an idea or connect with Rajdeep directly?`;
           actions = [{ label: "Discuss Ideas", actionType: "nav", payload: "#contact" }];
         } else if (opt === "Hackathon") {
-          text = `### 🏆 Hackathon Teammate Brief\n\n• **Focus**: Rapid prototyping, full-stack modules, AI agent integrations.\n• **Proudes Hack**: Built the "OmniBiz AI" Kirana-store dashboard with 6 modules in ~7 hours for MLHacks.`;
+          text = `### 🏆 Hackathon Teammate Brief\n\n• **Focus**: Rapid full-stack prototyping, Gemini/Claude AI integrations & pitch demos.\n• **Highlights**: SAP HackFest 2026 Finalist (Symbiosis College, Pune), SIH 2025 National Level Finalist, plus rapid builds like workob.in and AnnaSetu.\n\nNeed teammates or want to see his hackathon projects?`;
           actions = [{ label: "Partner Up", actionType: "nav", payload: "#contact" }];
         }
 

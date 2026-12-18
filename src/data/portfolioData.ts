@@ -69,12 +69,12 @@ export const portfolioData: PortfolioData = {
     roles: [
       "Founder of SYGNIFIX",
       "Google Student Ambassador 2026",
-      "Miro Student Ambassador"
+      "Miro Meetup Ambassador"
     ],
     bio: [
       "I am a B.Tech student specializing in Artificial Intelligence and Machine Learning (AI/ML) at Technocrats Institute of Technology (TIT Excellence) in Bhopal, currently in Semester 4.",
       "As the founder of SYGNIFIX, I direct a custom software agency building high-performance web systems, visual collaborations, and AI-driven automation routines.",
-      "I am deeply involved in tech communities. As a selected Google Student Ambassador (GSA 2026, GID: 2606) and Miro Student Ambassador, I design, host, and facilitate tech meetups, visual collaboration jams, and AI developer workshops."
+      "I am deeply involved in tech communities. As a selected Google Student Ambassador (GSA 2026, GID: 2606) and Miro Meetup Ambassador, I design, host, and facilitate tech meetups, visual collaboration jams, and AI developer workshops."
     ],
     location: "Bhopal, MP, India 🇮🇳",
     email: "patelrajdeep537@gmail.com",
@@ -134,7 +134,7 @@ export const portfolioData: PortfolioData = {
       num: "05",
       title: "Personal AI Portfolio Hub",
       role: "Core Developer",
-      desc: "Live interactive portfolio website tracking professional milestones, Google/Miro student ambassador updates, and software architectures.",
+      desc: "Live interactive portfolio website tracking professional milestones, Google Student & Miro Meetup Ambassador updates, and software architectures.",
       stack: ["HTML", "CSS", "JAVASCRIPT", "THREE.JS", "VITE.JS"],
       url: "https://rajdeeppatel1.github.io/.aiportfolio/",
       status: "LIVE"
@@ -193,7 +193,7 @@ export const portfolioData: PortfolioData = {
   careerGoals: [
     "Building AI-powered products and developer-focused solutions.",
     "Making advanced tech solutions accessible and automated for growth-minded clients under SYGNIFIX.",
-    "Fostering strong tech communities as a Google Student Ambassador and Miro Student Ambassador."
+    "Fostering strong tech communities as a Google Student Ambassador and Miro Meetup Ambassador."
   ],
   contact: {
     email: "patelrajdeep537@gmail.com",

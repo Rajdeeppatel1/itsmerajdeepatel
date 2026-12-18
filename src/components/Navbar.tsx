@@ -15,7 +15,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onViewChange }) => 
     onViewChange(view);
   };
 
-  const navItems = ['home', 'about', 'projects', 'contact'];
+  const navItems = ['home', 'about', 'projects', 'highlights', 'contact'];
 
   return (
     <header className="fixed top-0 left-0 w-full h-14 bg-[#060606]/85 border-b border-white/5 px-6 sm:px-10 flex justify-between items-center z-50 text-[10px] font-mono select-none">
