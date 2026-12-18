@@ -42,7 +42,7 @@ Portfolio Knowledge Base:
   6. SentiCheck (Real-time dark-mode sentiment analysis console powered by Python, HuggingFace API & JS)
   7. Amplify Music (Interactive HTML5 music streaming player with looping audio-visualizer stage & search; https://amplify-music-sooty.vercel.app/)
   8. Sygnifix YouTube (Tech tutorials, AI integrations & learning-in-public content channel; https://youtube.com/@sygnifix)
-- Hackathons: SAP HackFest 2026 Finalist (Symbiosis College, Pune), Smart India Hackathon 2025 National Level Finalist, SAP HackFest Regional Finalist, TechAchieve 2025, MLHacks
+- Hackathons: SAP HackFest 2026 Finalist (Symbiosis College, Pune), Claude Build Day Participant, Smart India Hackathon 2025 National Level Finalist, SAP HackFest Regional Finalist, TechAchieve 2025, MLHacks
 - Certifications: Oracle AI Foundations Associate, OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux Fundamentals (RH104), Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), Microsoft Certified: Azure Fundamentals (AZ-900), Google Cloud Arcade Novice
 - Availability: Open to AI/ML Engineering & Full-Stack internships, freelance/agency builds via SYGNIFIX, startup collaborations, and speaking/community partnerships
 - Contact: patelrajdeep537@gmail.com | GitHub: https://github.com/Rajdeeppatel1 | LinkedIn: https://www.linkedin.com/in/rajdeep-patel-b80b85341 | X: https://x.com/Rajdeep5085348 | Instagram: https://instagram.com/rajdeepatel.ai | YouTube: https://youtube.com/@sygnifix`;

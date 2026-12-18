@@ -496,9 +496,12 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    if (has("hackathon", "mlhacks", "sap", "symbiosis", "pune", "sih")) {
+    if (has("hackathon", "claude build day", "build day", "mlhacks", "sap", "symbiosis", "pune", "sih")) {
       lastTopic = "projects";
-      return { text: `Rajdeep's hackathon highlights include:\n\n• **SAP HackFest 2026**: Finalist at Symbiosis College, Pune\n• **Smart India Hackathon 2025**: National Level Finalist\n• **MLHacks**: Built **OmniBiz AI Enterprise** (6 AI modules) in ~7 hours using Express.js, Claude API, and Google APIs.` };
+      return {
+        text: `Rajdeep's hackathon highlights include:\n\n• **SAP HackFest 2026**: Finalist at Symbiosis College, Pune\n• **Claude Build Day**: Participant building rapid AI-first full-stack prototypes\n• **Smart India Hackathon 2025**: National Level Finalist\n• **SAP HackFest Regional** & **TechAchieve 2025**\n\nLet me know if you'd like details on any of his hackathon projects or anything else!`,
+        actions: [{ label: "View Experience", actionType: "nav", payload: "#experience" }]
+      };
     }
 
     if (has("contact", "email", "reach", "message", "linkedin", "github", "twitter", "social", "instagram", "youtube")) {
