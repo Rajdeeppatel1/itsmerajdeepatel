@@ -36,12 +36,13 @@ Portfolio Knowledge Base:
 - Projects:
   1. SkillNav — Inclusive Career Navigator (Skills-first, bias-aware career matching & counterfactual fairness platform built with React, FastAPI, Gemini AI, WCAG 2.1 AA; https://workforce-inclusive-platform-sap-ha.vercel.app/onboarding)
   2. SYGNIFIX Technologies (Custom Websites, AI & Software Automation studio built with React, TypeScript, GSAP; https://www.sygnifix.xyz/)
-  3. workob.in (Voice-first AI career & employment platform — "Apni kahani batao. Apna agla mauka pao." — built with React, TypeScript, Three.js, Tailwind CSS; https://workob-in-claude-hackathon-15-sept.vercel.app/)
-  4. AnnaSetu — Smart Food Waste Management (Surplus food rescue & NGO coordination portal in Bhopal built with React & Vite; https://annasetu-pi.vercel.app/)
-  5. Rajdeep Tech Education (Educational portal with Courses, Faculty & Contact pages for HTML, CSS, Java, AI/ML & Cloud; https://rajdeep-tech-education.vercel.app/)
-  6. SentiCheck (Real-time dark-mode sentiment analysis console powered by Python, HuggingFace API & JS)
-  7. Amplify Music (Interactive HTML5 music streaming player with looping audio-visualizer stage & search; https://amplify-music-sooty.vercel.app/)
-  8. Sygnifix YouTube (Tech tutorials, AI integrations & learning-in-public content channel; https://youtube.com/@sygnifix)
+  3. Accento — Regional Dialects & Voice AI (Real-time Indian voice-to-voice translator and city-dialect adaptation platform across 11 Indian languages and regional accents like Bundelkhandi, Bhojpuri, Haryanvi, Punjabi, Awadhi & Marathi dialects, built with React, FastAPI, Sarvam AI & Tailwind CSS; https://accento-c3d4.vercel.app/)
+  4. workob.in (Voice-first AI career & employment platform — "Apni kahani batao. Apna agla mauka pao." — built with React, TypeScript, Three.js, Tailwind CSS; https://workob-in-claude-hackathon-15-sept.vercel.app/)
+  5. AnnaSetu — Smart Food Waste Management (Surplus food rescue & NGO coordination portal in Bhopal built with React & Vite; https://annasetu-pi.vercel.app/)
+  6. Rajdeep Tech Education (Educational portal with Courses, Faculty & Contact pages for HTML, CSS, Java, AI/ML & Cloud; https://rajdeep-tech-education.vercel.app/)
+  7. SentiCheck (Real-time dark-mode sentiment analysis console powered by Python, HuggingFace API & JS)
+  8. Amplify Music (Interactive HTML5 music streaming player with looping audio-visualizer stage & search; https://amplify-music-sooty.vercel.app/)
+  9. Sygnifix YouTube (Tech tutorials, AI integrations & learning-in-public content channel; https://youtube.com/@sygnifix)
 - Hackathons: SAP HackFest 2026 Finalist (Symbiosis College, Pune), Claude Build Day Participant, Smart India Hackathon 2025 National Level Finalist, SAP HackFest Regional Finalist, TechAchieve 2025, MLHacks
 - Certifications: Oracle AI Foundations Associate, OCI Generative AI Professional, Oracle Agentic AI Foundations, Red Hat Linux Fundamentals (RH104), Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), Microsoft Certified: Azure Fundamentals (AZ-900), Google Cloud Arcade Novice
 - Availability: Open to AI/ML Engineering & Full-Stack internships, freelance/agency builds via SYGNIFIX, startup collaborations, and speaking/community partnerships

@@ -129,6 +129,15 @@ const portfolioData = {
       stack: ["REACT", "VITE", "FOOD RESCUE", "NGO COORDINATION"],
       url: "https://annasetu-pi.vercel.app/",
       status: "LIVE"
+    },
+    {
+      num: "09",
+      title: "Accento — Regional Dialects & Voice AI",
+      role: "Full-Stack & Voice AI Developer",
+      desc: "Real-time Indian voice translator and city-dialect adaptation platform supporting 11 Indian languages and regional styles including Bundelkhandi, Bhojpuri, Haryanvi, Punjabi, Awadhi, and Marathi dialects.",
+      stack: ["REACT", "FASTAPI", "SARVAM AI", "TAILWIND CSS", "VOICE AI"],
+      url: "https://accento-c3d4.vercel.app/",
+      status: "LIVE"
     }
   ],
   socialLinks: {
@@ -290,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const inferActions = (query, replyText = "") => {
     const combined = `${query} ${replyText}`.toLowerCase();
     const actions = [];
-    if (/(project|sygnifix|senticheck|skillnav|amplify|workob|annasetu|tech education)/.test(combined)) {
+    if (/(project|sygnifix|senticheck|skillnav|accento|amplify|workob|annasetu|tech education)/.test(combined)) {
       actions.push({ label: "View Projects", actionType: "nav", payload: "#projects" });
     }
     if (/(meetup|miro|gallery|event|highlight|la pino|burger king|speaking)/.test(combined)) {
@@ -388,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "rajdeep", "patel", "skill", "tech", "lang", "know", "code", "java", "c++",
       "python", "javascript", "js", "html", "css", "framework", "ai", "ml",
       "generative", "prompt", "llm", "agent", "project", "build", "create",
-      "portfolio", "sygnifix", "skillnav", "workob", "annasetu", "amplify", "senticheck",
+      "portfolio", "sygnifix", "skillnav", "accento", "workob", "annasetu", "amplify", "senticheck",
       "education", "gsa", "google student", "arcade", "facilitator", "miro", "ambassador",
       "meetup", "event", "speaking", "speaker", "tit", "bhopal", "sem",
       "cgpa", "grade", "gpa", "hackathon", "sap", "symbiosis", "sih", "mlhacks",
@@ -480,10 +489,22 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
+    if (has("accento")) {
+      lastTopic = "projects";
+      const proj = portfolioData.projects.find(p => p.title.toLowerCase().includes("accento"));
+      return {
+        text: `**${proj.title}** is Rajdeep's real-time Indian voice translator and city-dialect adaptation platform.\n\n• **Role**: ${proj.role}\n• **Description**: ${proj.desc}\n• **Tech Stack**: ${proj.stack.join(", ")}`,
+        actions: [
+          { label: "Open Accento Live", actionType: "link", payload: proj.url },
+          { label: "Show Projects Section", actionType: "nav", payload: "#projects" }
+        ]
+      };
+    }
+
     if (has("ai projects", "ml projects", "skillnav", "workob", "senticheck", "sentiment")) {
       lastTopic = "projects";
       return {
-        text: `Rajdeep has built several AI/ML projects:\n\n1. **SkillNav — Inclusive Career Navigator**: Skills-first, bias-aware career matching platform built with React, FastAPI & Gemini AI.\n2. **workob.in**: Voice-first AI career & employment platform turning Hindi, Hinglish & English voice stories into job profiles.\n3. **SentiCheck Sentiment Analyzer**: A text classification utility leveraging Hugging Face APIs.\n4. **SYGNIFIX Agentic Systems**: Custom LLM workflows and AI automation.`,
+        text: `Rajdeep has built several AI/ML projects:\n\n1. **SkillNav — Inclusive Career Navigator**: Skills-first, bias-aware career matching platform built with React, FastAPI & Gemini AI.\n2. **Accento — Regional Dialects & Voice AI**: Real-time Indian voice translator and city-dialect adaptation platform powered by React, FastAPI & Sarvam AI.\n3. **workob.in**: Voice-first AI career & employment platform turning Hindi, Hinglish & English voice stories into job profiles.\n4. **SentiCheck Sentiment Analyzer**: A text classification utility leveraging Hugging Face APIs.\n5. **SYGNIFIX Agentic Systems**: Custom LLM workflows and AI automation.`,
         actions: [{ label: "Show Projects Section", actionType: "nav", payload: "#projects" }]
       };
     }
@@ -491,7 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (has("project", "built", "created", "works", "portfolio site")) {
       lastTopic = "projects";
       return {
-        text: `Rajdeep has built several live projects across AI, full-stack web, and community platforms, including:\n\n• **SkillNav — Inclusive Career Navigator** (React, FastAPI, Gemini AI)\n• **SYGNIFIX Technologies** (Web, AI & Software Automation)\n• **workob.in** (Voice-first AI Career Platform)\n• **AnnaSetu** (Smart Food Waste Management)\n• **Rajdeep Tech Education** & **Amplify Music**`,
+        text: `Rajdeep has built several live projects across AI, full-stack web, and community platforms, including:\n\n• **SkillNav — Inclusive Career Navigator** (React, FastAPI, Gemini AI)\n• **SYGNIFIX Technologies** (Web, AI & Software Automation)\n• **Accento — Regional Dialects & Voice AI** (React, FastAPI, Sarvam AI)\n• **workob.in** (Voice-first AI Career Platform)\n• **AnnaSetu** (Smart Food Waste Management)\n• **Rajdeep Tech Education** & **Amplify Music**`,
         actions: [{ label: "Go to Projects Section", actionType: "nav", payload: "#projects" }]
       };
     }

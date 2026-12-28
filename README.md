@@ -19,6 +19,7 @@ Interactive developer portfolio for **Rajdeep Patel** — AI/ML Engineer, Founde
 - **Selected Projects Bento Grid (`#projects`)**
   - **SkillNav — Inclusive Career Navigator** (`React`, `FastAPI`, `Gemini AI`, `WCAG 2.1 AA`)
   - **SYGNIFIX Technologies** (`React`, `TypeScript`, `GSAP`)
+  - **Accento — Regional Dialects & Voice AI** (`React`, `FastAPI`, `Sarvam AI`, `Tailwind CSS`)
   - **workob.in** (`React`, `TypeScript`, `Three.js`, `Tailwind CSS`)
   - **AnnaSetu — Smart Food Waste Management** (`React`, `Vite`, `Food Rescue`)
   - **Rajdeep Tech Education** (`HTML5`, `Multi-Page`, `AI & Coding`)
