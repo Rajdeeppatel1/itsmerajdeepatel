@@ -6,6 +6,49 @@ const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_MESSAGES = 16;
 const MAX_TEXT_LENGTH = 1000;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+const MAX_TRACKED_IPS = 1024;
+const _rateLimitStore = new Map();
+
+function getClientIp(req) {
+  const forwarded = String(req.headers?.["x-forwarded-for"] || "").split(",")[0].trim();
+  return forwarded || req.socket?.remoteAddress || "unknown";
+}
+
+function isRateLimited(req) {
+  const now = Date.now();
+  if (_rateLimitStore.size > MAX_TRACKED_IPS) {
+    for (const [ip, timestamps] of _rateLimitStore.entries()) {
+      const fresh = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) _rateLimitStore.delete(ip);
+      else _rateLimitStore.set(ip, fresh);
+    }
+  }
+  const ip = getClientIp(req);
+  const recent = (_rateLimitStore.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    _rateLimitStore.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  _rateLimitStore.set(ip, recent);
+  return false;
+}
+
+function isOriginAllowed(req) {
+  const origin = String(req.headers?.origin || "").trim();
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin);
+    const reqHost = String(req.headers?.host || "").split(":")[0].toLowerCase();
+    const originHost = parsed.hostname.toLowerCase();
+    if (reqHost && originHost === reqHost) return true;
+    return originHost === "rajdeeppatel1.github.io" || originHost === "localhost" || originHost === "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
 
 const PORTFOLIO_SYSTEM_INSTRUCTION = `You are 'Ask Rajdeep', the warm, sharp, and helpful AI portfolio assistant for Rajdeep Patel.
 Answer visitor, recruiter, collaborator, and student questions thoroughly yet cleanly using ONLY the verified portfolio facts below.
@@ -113,6 +156,14 @@ export async function handleGeminiChatRequest(req, res, apiKey) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return sendJson(res, 405, { error: "Method not allowed" });
+  }
+
+  if (!isOriginAllowed(req)) {
+    return sendJson(res, 403, { error: "Origin not allowed" });
+  }
+
+  if (isRateLimited(req)) {
+    return sendJson(res, 429, { error: "Too many requests. Please wait a minute." });
   }
 
   if (!apiKey) {

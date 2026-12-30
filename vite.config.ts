@@ -8,6 +8,8 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
 }
 
 function portfolioSecurityAndChatPlugin(): Plugin {
@@ -49,6 +51,9 @@ function portfolioSecurityAndChatPlugin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), wgslVitePlugin(), portfolioSecurityAndChatPlugin()],
+  build: {
+    sourcemap: false,
+  },
   server: {
     port: 3000,
     open: true,

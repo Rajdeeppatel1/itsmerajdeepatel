@@ -3,6 +3,7 @@
 
 import { ScrollManager } from './scroll.js';
 import { initGallery } from './gallery.js';
+import { initClientShield } from './shield.js';
 
 function activateDeferredStyles() {
   document.querySelectorAll('link[data-defer-css]').forEach((link) => {
@@ -13,6 +14,9 @@ function activateDeferredStyles() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Enable lightweight client-side deterrence (right-click, view-source shortcuts, image drag)
+  initClientShield();
+
   // Upgrade non-blocking stylesheets (fonts & custom cursor) immediately after DOM parse
   activateDeferredStyles();
 
