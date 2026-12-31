@@ -101,7 +101,7 @@ export const galleryItems = [
     year: "2026",
     objectPosition: "center 20%",
     description: "Speaking session on stage in Bhopal.",
-    size: "tall",
+    size: "large",
     alt: "Rajdeep Patel speaking on stage with a microphone"
   },
   {
@@ -112,10 +112,145 @@ export const galleryItems = [
     role: "Speaker",
     location: "Bhopal",
     year: "2026",
-    objectPosition: "center 30%",
+    objectPosition: "center 25%",
     description: "Speaking session at a tech community meetup in Bhopal.",
-    size: "tall",
+    size: "large",
     alt: "Rajdeep Patel speaking with a microphone at a community meetup"
+  },
+  {
+    id: "swag-google-gemini",
+    image: "/images/gallery/swag-google-gemini.jpg",
+    category: "Swags & Rewards",
+    badge: "GOOGLE",
+    accentColor: "#4285f4",
+    title: "Google Student Ambassador Kit",
+    summary: "Bronze 'The Explorer' box, #TeamGemini notebook, tee, cap, keychains & pen.",
+    role: "GSA 2026",
+    platform: "Google Gemini",
+    location: "India",
+    year: "2026",
+    description: [
+      "#TeamGemini drop from the Google Student Ambassador 2026 program.",
+      "Includes the Bronze 'The Explorer' box, #TeamGemini notebook, Google Student Ambassador 2026 t-shirt, embroidered cap, rocket and #TeamGemini keychains, and pen."
+    ],
+    alt: "Google Student Ambassador 2026 swag kit with bronze box, notebook, tee, cap, keychains, and pen"
+  },
+  {
+    id: "swag-claude",
+    image: "/images/gallery/swag-claude.jpg",
+    category: "Swags & Rewards",
+    badge: "CLAUDE",
+    accentColor: "#d97757",
+    title: "Claude & Anthropic Swags",
+    summary: "Mug, cap, keychain, pen, stickers, lanyards & Bhopal Impact Lab / Build Day badges.",
+    role: "Community Builder",
+    platform: "Anthropic Claude",
+    location: "Bhopal",
+    year: "2026",
+    description: [
+      "Collected across Anthropic Claude community builds and Bhopal Impact Lab events.",
+      "Includes a Claude coffee mug, white Claude cap, mascot keychain, Anthropic pen, sticker collection, orange lanyards, and event ID badges (Attendee, Volunteer, Crew, and Fable 5.1 Build Day)."
+    ],
+    alt: "Claude and Anthropic swags including mug, cap, keychain, pen, stickers, lanyards, and event badges"
+  },
+  {
+    id: "swag-google-cloud",
+    image: "/images/gallery/swag-google-cloud.jpg",
+    category: "Swags & Rewards",
+    badge: "CLOUD ARCADE",
+    accentColor: "#34a853",
+    title: "Google Cloud Arcade Kit",
+    summary: "Google Cloud tee, vacuum bottle, Arcade coaster, Cloud badge & skills stickers.",
+    role: "Arcade Facilitator",
+    platform: "Google Cloud",
+    location: "India",
+    year: "2026",
+    description: [
+      "Google Cloud Skills Arcade rewards earned through completing cloud labs and facilitating community quests.",
+      "Includes the Google Cloud t-shirt, vacuum-insulated bottle and box, Arcade coaster, Cloud badge, and Google Skills Arcade stickers."
+    ],
+    alt: "Google Cloud Arcade swags with t-shirt, vacuum bottle, coaster, badge, and stickers"
+  },
+  {
+    id: "swag-miro",
+    image: "/images/gallery/swag-miro.jpg",
+    category: "Swags & Rewards",
+    badge: "MIRO",
+    accentColor: "#ffd02f",
+    title: "Miro Meetup Ambassador Kit",
+    summary: "Miro Meetups tee, official welcome card & keyboard-shortcut sticker sheets.",
+    role: "Miro Ambassador",
+    platform: "Miro",
+    location: "Bhopal",
+    year: "2026",
+    description: [
+      "Welcome swag kit received from the Miro Community Team for hosting Miro Community Meetups in Bhopal.",
+      "Includes the Miro Meetups t-shirt, official welcome card, and Miro keyboard-shortcut sticker sheets."
+    ],
+    alt: "Miro Meetup Ambassador swag kit with t-shirt, welcome card, and shortcut stickers"
+  },
+  {
+    id: "swag-microsoft-build",
+    image: "/images/gallery/swag-microsoft-build.jpg",
+    category: "Swags & Rewards",
+    badge: "MICROSOFT",
+    accentColor: "#00a4ef",
+    title: "Microsoft Build // Bhopal",
+    summary: "Event t-shirt, personalized attendee ID badge, Build medal & lanyards.",
+    role: "Attendee & Builder",
+    platform: "Microsoft Build",
+    location: "Bhopal",
+    year: "2026",
+    description: [
+      "Event swag and recognition from Microsoft Build // localhost: Bhopal 2026.",
+      "Includes the event t-shirt, personalized ID badge, Build medal, and lanyards."
+    ],
+    alt: "Microsoft Build localhost Bhopal 2026 tee, ID badge, medal, and lanyards"
+  },
+  {
+    id: "swag-laptop-stickers",
+    image: "/images/gallery/swag-laptop-stickers.jpg",
+    category: "Swags & Rewards",
+    badge: "STICKER WALL",
+    accentColor: "#a855f7",
+    title: "Builder Laptop Sticker Wall",
+    summary: "GSA, Claude, Gemini, Copilot, AWS, MLH, Miro, Unstop, Cloud & Azure stickers.",
+    role: "Builder Setup",
+    platform: "Tech Communities",
+    location: "Bhopal",
+    year: "2026",
+    description: "Every program, hackathon, and tech community milestone represented on my Victus laptop: Google Student Ambassador, Claude, Anthropic, Gemini, GitHub Copilot Dev Days, AWS, MLH Learn, Miro, Unstop #BeUnstoppable, Google Cloud, Azure, AI, and DEV.",
+    alt: "Victus laptop covered with developer, AI, cloud, and community stickers"
+  },
+  {
+    id: "swag-dump-2026",
+    image: "/images/gallery/swag-dump-2026.jpg",
+    category: "Swags & Rewards",
+    badge: "AWS & 2026",
+    accentColor: "#ff9900",
+    title: "AWS re:Invent & Swag Dump",
+    summary: "AWS re:Invent tee alongside Microsoft Build, Miro Meetups & sticker pack.",
+    role: "Community Builder",
+    platform: "AWS, Microsoft & Miro",
+    location: "India",
+    year: "2026",
+    description: "2026 swag roundup featuring the AWS re:Invent t-shirt alongside the Microsoft Build kit, Miro Meetups tee, and Hacktoberfest/DEV/MLH sticker pack.",
+    alt: "2026 swag dump collage showing AWS re:Invent tee, Microsoft Build kit, Miro Meetups tee, and stickers"
+  },
+  {
+    id: "swag-stickers-mlh",
+    image: "/images/gallery/swag-stickers-mlh.jpg",
+    category: "Swags & Rewards",
+    badge: "MLH & OSS",
+    accentColor: "#6366f1",
+    title: "Hacktoberfest, DEV & MLH Pack",
+    summary: "Hacktoberfest 2026, DEV badge, MLH 2027 Season & Major League Hacking stickers.",
+    role: "Hackathon Builder",
+    platform: "MLH & Hacktoberfest",
+    location: "India",
+    year: "2026",
+    description: "Close-up of Hacktoberfest 2026, DEV, MLH 2027 Hackathon Season, and Major League Hacking stickers collected through hackathons and open-source events.",
+    alt: "Hacktoberfest 2026, DEV, MLH 2027 Hackathon Season, and Major League Hacking stickers"
   }
 ];
 
@@ -150,6 +285,9 @@ function itemHasCategory(item, cat) {
 
 export function initGallery() {
   const gridContainer = document.getElementById('gallery-grid');
+  const swagsSubsection = document.getElementById('swags-subsection');
+  const swagsHeader = document.getElementById('swags-header');
+  const swagsGrid = document.getElementById('swags-grid');
   const filtersContainer = document.getElementById('gallery-filters');
   const lightbox = document.getElementById('gallery-lightbox');
 
@@ -160,15 +298,19 @@ export function initGallery() {
   let lightboxIndex = null;
   let lightboxPhotoIndex = 0;
 
+  const isSwagItem = (item) => item.category === 'Swags & Rewards';
+  const safeAccent = (color) => (typeof color === 'string' && /^#[0-9a-f]{3,8}$/i.test(color) ? color : '#a855f7');
+
   // Render Category Filter Buttons
-  const categories = ['All', 'Speaking', 'Meetups', 'Events'];
+  const categories = ['All', 'Speaking', 'Meetups', 'Events', 'Swags & Rewards'];
 
   filtersContainer.innerHTML = categories.map(cat => {
     const count = galleryItems.filter(i => itemHasCategory(i, cat)).length;
     const isActive = cat === currentCategory;
+    const safeCat = escapeHtml(cat);
     return `
-      <button class="gallery-filter-btn ${isActive ? 'active' : ''}" data-category="${cat}">
-        <span>${cat}</span>
+      <button class="gallery-filter-btn ${isActive ? 'active' : ''}" data-category="${safeCat}">
+        <span>${safeCat}</span>
         <span class="count">${count}</span>
       </button>
     `;
@@ -191,96 +333,171 @@ export function initGallery() {
     });
   });
 
-  // Function to render the asymmetric bento grid
+  // Function to render the photo bento grid + dedicated Swags & Rewards showcase cards
   function renderGrid() {
+    const eventItems = currentFilteredItems
+      .map((item, globalIndex) => ({ item, globalIndex }))
+      .filter(({ item }) => !isSwagItem(item));
+    const swagItems = currentFilteredItems
+      .map((item, globalIndex) => ({ item, globalIndex }))
+      .filter(({ item }) => isSwagItem(item));
+
     gridContainer.style.opacity = '0';
     gridContainer.style.transform = 'translateY(10px)';
+    if (swagsSubsection) {
+      swagsSubsection.style.opacity = '0';
+      swagsSubsection.style.transform = 'translateY(10px)';
+    }
 
     setTimeout(() => {
-      gridContainer.innerHTML = currentFilteredItems.map((item, index) => {
-        const sizeClass = `size-${item.size || 'medium'}`;
-        const hostedClass = item.isHostedEvent ? 'is-hosted-event' : '';
-        const badgeText = escapeHtml(item.badge || item.category);
-        const titleText = escapeHtml(item.title || '');
-        const cardAriaLabel = titleText ? `View details for ${titleText}` : `View ${badgeText} photo`;
-        const altText = escapeHtml(item.alt || item.title);
-        const imageSrc = escapeHtml(safeAssetUrl(item.image));
-        const photos = getItemPhotos(item);
-        const safeObjPos = typeof item.objectPosition === 'string' && /^[a-z0-9%\s.-]+$/i.test(item.objectPosition)
-          ? item.objectPosition
-          : '';
-        const objPos = safeObjPos ? `style="object-position: ${escapeHtml(safeObjPos)};"` : '';
-        const metaParts = [item.role, item.location, item.year].filter(Boolean).map(escapeHtml);
+      // 1. Render Events, Meetups & Speaking bento grid
+      if (eventItems.length > 0) {
+        gridContainer.hidden = false;
+        gridContainer.innerHTML = eventItems.map(({ item, globalIndex }) => {
+          const sizeClass = `size-${item.size || 'medium'}`;
+          const hostedClass = item.isHostedEvent ? 'is-hosted-event' : '';
+          const badgeText = escapeHtml(item.badge || item.category);
+          const titleText = escapeHtml(item.title || '');
+          const cardAriaLabel = titleText ? `View details for ${titleText}` : `View ${badgeText} photo`;
+          const altText = escapeHtml(item.alt || item.title);
+          const imageSrc = escapeHtml(safeAssetUrl(item.image));
+          const photos = getItemPhotos(item);
+          const safeObjPos = typeof item.objectPosition === 'string' && /^[a-z0-9%\s.-]+$/i.test(item.objectPosition)
+            ? item.objectPosition
+            : '';
+          const objPos = safeObjPos ? `style="object-position: ${escapeHtml(safeObjPos)};"` : '';
+          const metaParts = [item.role, item.location, item.year].filter(Boolean).map(escapeHtml);
 
-        return `
-          <div class="gallery-card glass-card ${sizeClass} ${hostedClass} tilt-element" data-index="${index}" tabindex="0" role="button" aria-label="${cardAriaLabel}">
-            <div class="card-glow"></div>
-            
-            <div class="gallery-image-wrapper">
-              <img 
-                class="gallery-card-img"
-                src="${imageSrc}" 
-                alt="${altText}" 
-                loading="lazy"
-                decoding="async"
-                ${objPos}
-              />
-              <div class="gallery-placeholder-fallback" style="display: none;">
-                <div class="placeholder-hud-grid"></div>
-                <div class="placeholder-top">
-                  <span class="cat-pill">${badgeText}</span>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                    <circle cx="12" cy="13" r="4"/>
+          return `
+            <div class="gallery-card glass-card ${sizeClass} ${hostedClass} tilt-element" data-index="${globalIndex}" tabindex="0" role="button" aria-label="${cardAriaLabel}">
+              <div class="card-glow"></div>
+              
+              <div class="gallery-image-wrapper">
+                <img 
+                  class="gallery-card-img"
+                  src="${imageSrc}" 
+                  alt="${altText}" 
+                  loading="lazy"
+                  decoding="async"
+                  ${objPos}
+                />
+                <div class="gallery-placeholder-fallback" style="display: none;">
+                  <div class="placeholder-hud-grid"></div>
+                  <div class="placeholder-top">
+                    <span class="cat-pill">${badgeText}</span>
+                  </div>
+                  <div class="placeholder-body">
+                    <span class="ph-label">[PHOTO PLACEHOLDER]</span>
+                    <span class="ph-path">${imageSrc}</span>
+                  </div>
+                  <div class="placeholder-bottom">
+                    <span class="ph-title">${titleText}</span>
+                    <span class="ph-meta">${metaParts.join(' · ')}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${item.isHostedEvent ? `
+                <div class="gallery-hosted-pill">
+                  <span class="hosted-dot" aria-hidden="true"></span>
+                  <span>HOSTED EVENT${item.platform ? ` · ${escapeHtml(item.platform.toUpperCase())}` : ''}</span>
+                  ${photos.length > 1 ? `<span class="hosted-photos-count">${photos.length} PHOTOS</span>` : ''}
+                </div>
+              ` : ''}
+
+              <div class="gallery-cat-badge ${item.badge ? 'is-meetup-badge' : ''}">${badgeText}</div>
+              
+              <div class="gallery-card-overlay">
+                <div class="overlay-content">
+                  ${titleText ? `<h3 class="gallery-card-title">${titleText}</h3>` : ''}
+                  <div class="gallery-card-meta">
+                    ${metaParts.map((part, idx) => `${idx > 0 ? '<span class="dot">•</span>' : ''}<span>${part}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="zoom-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9"/>
+                    <polyline points="9 21 3 21 3 15"/>
+                    <line x1="21" y1="3" x2="14" y2="10"/>
+                    <line x1="3" y1="21" x2="10" y2="14"/>
                   </svg>
                 </div>
-                <div class="placeholder-body">
-                  <div class="cam-icon-box">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="3" width="18" height="18" rx="3"/>
-                      <circle cx="8.5" cy="8.5" r="1.5"/>
-                      <polyline points="21 15 16 10 5 21"/>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        gridContainer.hidden = true;
+        gridContainer.innerHTML = '';
+      }
+
+      // 2. Render dedicated Swags & Rewards showcase cards
+      if (swagsSubsection && swagsGrid) {
+        if (swagItems.length > 0) {
+          swagsSubsection.hidden = false;
+          if (swagsHeader) {
+            swagsHeader.hidden = eventItems.length === 0;
+          }
+          swagsGrid.innerHTML = swagItems.map(({ item, globalIndex }) => {
+            const accent = safeAccent(item.accentColor);
+            const badgeText = escapeHtml(item.badge || 'SWAG');
+            const titleText = escapeHtml(item.title || '');
+            const summaryText = escapeHtml(item.summary || '');
+            const roleText = escapeHtml(item.role || '');
+            const yearText = escapeHtml(item.year || '');
+            const altText = escapeHtml(item.alt || item.title);
+            const imageSrc = escapeHtml(safeAssetUrl(item.image));
+
+            return `
+              <article class="swag-card glass-card" data-index="${globalIndex}" tabindex="0" role="button" aria-label="View details for ${titleText}" style="--swag-accent: ${accent};">
+                <div class="swag-media">
+                  <img
+                    class="swag-img"
+                    src="${imageSrc}"
+                    alt="${altText}"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="swag-badge">
+                    <span class="swag-badge-dot" aria-hidden="true"></span>
+                    ${badgeText}
+                  </span>
+                  <span class="swag-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="15 3 21 3 21 9"/>
+                      <polyline points="9 21 3 21 3 15"/>
+                      <line x1="21" y1="3" x2="14" y2="10"/>
+                      <line x1="3" y1="21" x2="10" y2="14"/>
                     </svg>
+                  </span>
+                </div>
+                <div class="swag-body">
+                  <div class="swag-body-top">
+                    <div class="swag-title-row">
+                      <h4 class="swag-title">${titleText}</h4>
+                      ${yearText ? `<span class="swag-year">${yearText}</span>` : ''}
+                    </div>
+                    ${summaryText ? `<p class="swag-summary">${summaryText}</p>` : ''}
                   </div>
-                  <span class="ph-label">[PHOTO PLACEHOLDER]</span>
-                  <span class="ph-path">Add photo to: ${imageSrc}</span>
+                  <div class="swag-footer">
+                    <span class="swag-role">${roleText}</span>
+                    <span class="swag-cta">
+                      <span>View</span>
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="7" y1="17" x2="17" y2="7"/>
+                        <polyline points="7 7 17 7 17 17"/>
+                      </svg>
+                    </span>
+                  </div>
                 </div>
-                <div class="placeholder-bottom">
-                  <span class="ph-title">${titleText}</span>
-                  <span class="ph-meta">${metaParts.join(' · ')}</span>
-                </div>
-              </div>
-            </div>
-
-            ${item.isHostedEvent ? `
-              <div class="gallery-hosted-pill">
-                <span class="hosted-dot" aria-hidden="true"></span>
-                <span>HOSTED EVENT${item.platform ? ` · ${escapeHtml(item.platform.toUpperCase())}` : ''}</span>
-                ${photos.length > 1 ? `<span class="hosted-photos-count">${photos.length} PHOTOS</span>` : ''}
-              </div>
-            ` : ''}
-
-            <div class="gallery-cat-badge ${item.badge ? 'is-meetup-badge' : ''}">${badgeText}</div>
-            
-            <div class="gallery-card-overlay">
-              <div class="overlay-content">
-                ${titleText ? `<h3 class="gallery-card-title">${titleText}</h3>` : ''}
-                <div class="gallery-card-meta">
-                  ${metaParts.map((part, idx) => `${idx > 0 ? '<span class="dot">•</span>' : ''}<span>${part}</span>`).join('')}
-                </div>
-              </div>
-              <div class="zoom-btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="15 3 21 3 21 9"/>
-                  <polyline points="9 21 3 21 3 15"/>
-                  <line x1="21" y1="3" x2="14" y2="10"/>
-                  <line x1="3" y1="21" x2="10" y2="14"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+              </article>
+            `;
+          }).join('');
+        } else {
+          swagsSubsection.hidden = true;
+          swagsGrid.innerHTML = '';
+        }
+      }
 
       gridContainer.querySelectorAll('.gallery-card-img').forEach(img => {
         img.addEventListener('error', () => {
@@ -290,24 +507,32 @@ export function initGallery() {
         }, { once: true });
       });
 
-      // Add click and keyboard listeners to open Lightbox
-      gridContainer.querySelectorAll('.gallery-card').forEach(card => {
+      // Bind Lightbox open handlers for both bento cards and swag cards
+      const bindCardOpen = (el) => {
         const triggerOpen = () => {
-          const index = parseInt(card.getAttribute('data-index'), 10);
+          const index = parseInt(el.getAttribute('data-index'), 10);
           openLightbox(index);
         };
-        card.addEventListener('click', triggerOpen);
-        card.addEventListener('keydown', (e) => {
+        el.addEventListener('click', triggerOpen);
+        el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             triggerOpen();
           }
         });
-      });
+      };
+
+      gridContainer.querySelectorAll('.gallery-card').forEach(bindCardOpen);
+      swagsGrid?.querySelectorAll('.swag-card').forEach(bindCardOpen);
 
       gridContainer.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
       gridContainer.style.opacity = '1';
       gridContainer.style.transform = 'translateY(0)';
+      if (swagsSubsection) {
+        swagsSubsection.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        swagsSubsection.style.opacity = '1';
+        swagsSubsection.style.transform = 'translateY(0)';
+      }
     }, 150);
   }
 
